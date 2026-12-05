@@ -1,0 +1,7 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Large local-only Chronos checkpoints
+Chronos/formal-results-gpu/*/checkpoint/model.safetensors
