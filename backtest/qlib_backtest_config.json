@@ -1,0 +1,95 @@
+{
+  "framework": "pyqlib 0.9.7",
+  "engine": {
+    "executor": "qlib.backtest.executor.SimulatorExecutor",
+    "strategy": "qlib_strategies.TopkDropoutLiquidateStrategy",
+    "deal_price": "open",
+    "frequency": "day",
+    "initial_account": 10000000,
+    "risk_degree": 1.0,
+    "price_impact_cost": 0.0,
+    "volume_constraint": "not_enabled",
+    "limit_threshold": null,
+    "note": "成交价由标签的 entry_time/exit_time 开盘价定义；高频输入数据的 trade 标签为日级非重叠持有期，因此统一采用 Qlib day executor。"
+  },
+  "models": {
+    "Chronos": "models/Chronos/formal-results-gpu/<dataset>/predictions_FT_test.parquet",
+    "TimesNet": "models/TimesNet/results/<dataset>/predictions_test.parquet",
+    "iTransformer": "models/iTransformer/results/<dataset>/predictions_test.parquet"
+  },
+  "datasets": [
+    "cn_daily",
+    "us_daily",
+    "crypto_daily",
+    "cn_hourly",
+    "us_hourly",
+    "crypto_4h"
+  ],
+  "sample": {
+    "split": "test",
+    "horizon": "trade",
+    "common_sample": "(dataset, signal_time, entry_time, exit_time, instrument) 三模型交集"
+  },
+  "portfolio": {
+    "score_order": "从低到高；最高分组 QN 为实际 Qlib 多头策略",
+    "weighting": "QN 内等权；TopK=QN 标的数；n_drop=TopK",
+    "benchmark": "同一日期共同样本内全体标的等权实际收益",
+    "terminal_liquidation": true
+  },
+  "execution_by_dataset": {
+    "cn_daily": {
+      "market": "A股",
+      "currency": "CNY",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 5.0,
+      "trade_unit": 100,
+      "limit_threshold": null
+    },
+    "cn_hourly": {
+      "market": "A股",
+      "currency": "CNY",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 5.0,
+      "trade_unit": 100,
+      "limit_threshold": null
+    },
+    "us_daily": {
+      "market": "美股",
+      "currency": "USD",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 5.0,
+      "min_cost": 0.0,
+      "trade_unit": 1,
+      "limit_threshold": null
+    },
+    "us_hourly": {
+      "market": "美股",
+      "currency": "USD",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 5.0,
+      "min_cost": 0.0,
+      "trade_unit": 1,
+      "limit_threshold": null
+    },
+    "crypto_daily": {
+      "market": "Binance现货",
+      "currency": "USDT",
+      "open_cost_bps": 10.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 0.0,
+      "trade_unit": null,
+      "limit_threshold": null
+    },
+    "crypto_4h": {
+      "market": "Binance现货",
+      "currency": "USDT",
+      "open_cost_bps": 10.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 0.0,
+      "trade_unit": null,
+      "limit_threshold": null
+    }
+  }
+}

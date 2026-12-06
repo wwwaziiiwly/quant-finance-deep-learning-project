@@ -1,6 +1,6 @@
 # 量化金融与深度学习期末项目
 
-按提供的 Word 目录方案整理的三模型、六数据集实验仓库。原始数据、模型权重、预测和指标来自本次提供的六个压缩包；整理过程未重新训练模型或改写实验结果。
+按提供的 Word 目录方案整理的三模型、六数据集实验仓库。原始数据、模型权重、预测和指标来自本次提供的六个压缩包；整理过程未重新训练模型或改写实验结果。回测代码随后由 `回测.zip` 补充，已适配本仓库目录。
 
 ```text
 .
@@ -19,8 +19,13 @@
 │   ├── TimesNet/             # 代码及 results/
 │   └── iTransformer/         # 代码及 results/
 ├── backtest/
-│   ├── QLIB回测运行说明.md    # 本次附件未包含统一 Qlib 回测代码
-│   └── outputs/              # 待补充
+│   ├── run_qlib_group_backtest.py  # 正式 Qlib 五分组/十分组入口
+│   ├── run_group_backtest.py       # 共同样本与辅助分组分析
+│   ├── qlib_strategies.py
+│   ├── qlib_backtest_config.json
+│   ├── QLIB回测运行说明.md
+│   ├── Qlib回测协作流程说明.md
+│   └── outputs/                  # 回测运行后生成结果
 ├── report/
 │   ├── 模型结果分析/          # 附件中的两份 HTML 报告副本
 │   ├── 回测结果分析/          # 待补充
@@ -66,4 +71,6 @@ Chronos 已有结果位于 `models/Chronos/formal-results-gpu/`。原模型 READ
 
 `data/上传文件清单.json` 记录附件到仓库的路径映射与原始 SHA-256。其中六个 Python 文件只做了目录适配，清单另列整理后的指纹。该清单用于追溯上传，不代表重新验证全部金融实验结论。
 
-本次附件未提供 `run_qlib_group_backtest.py`、`qlib_strategies.py`、`qlib_backtest_config.json`、统一 Q5/Q10 回测产出、最终报告、PPT 和实际成员分工。对应目录已保留，缺失文件没有以虚构内容代替。
+已补充 `backtest/` 中的统一 Qlib 回测代码、配置说明和协作说明。使用已安装 pyqlib 0.9.7 的 Python 环境，按 [回测运行说明](backtest/QLIB回测运行说明.md) 分别运行五分组和十分组。脚本默认从自身位置定位仓库根目录，并读取 `models/` 下的三模型预测。
+
+本次仅完成代码接入与路径检查；统一 Q5/Q10 正式回测产出、最终报告、PPT 和实际成员分工仍待补充。
