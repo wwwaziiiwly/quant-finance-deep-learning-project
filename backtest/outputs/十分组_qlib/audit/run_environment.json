@@ -1,0 +1,26 @@
+{
+  "python": "3.11.17",
+  "qlib": "0.9.7",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "groups": 10,
+  "initial_account": 10000000.0,
+  "execution": "market-on-open equal-weight targets, daily open-to-open accounting",
+  "risk_degree": 0.995,
+  "cash_buffer": 0.005,
+  "cost_multipliers": [
+    0,
+    1,
+    2
+  ],
+  "risk_free_rate": 0,
+  "volume_constraints": null,
+  "market_impact": false,
+  "limit_threshold": null,
+  "volume_cap_basis": "minimum of 10% prior-record known bar volume and 10% realized execution-bar volume; the latter only caps fills",
+  "provider_volume": "source bar volume, converted to adjusted units; no participation cap",
+  "cn_daily_lot_factor": "adj_open / raw_open; Qlib rounds in raw-share units",
+  "intraday_lot_factor": "one; no raw/adjusted factor was supplied for intraday inputs",
+  "intraday_test": "2024-11 to 2024-12; trade labels aggregate daily holding periods",
+  "daily_test": "2025-01 to 2025-12"
+}

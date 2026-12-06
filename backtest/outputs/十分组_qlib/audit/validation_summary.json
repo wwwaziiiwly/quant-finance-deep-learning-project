@@ -1,0 +1,24 @@
+{
+  "portfolios": 306,
+  "main_q10_portfolios": 18,
+  "all_base_groups": 180,
+  "benchmark_scenarios": 36,
+  "net_positive": 7,
+  "beat_matched_benchmark": 5,
+  "fdr_significant_positive": 0,
+  "double_cost_positive": 7,
+  "minimum_cash_all": -7.450580596923828e-09,
+  "capacity_terminal_open_q10": 6,
+  "capacity_max_lagged_volume_participation": 0.10000001144943,
+  "reference_net_positive": 7,
+  "reference_beat_benchmark": 5,
+  "orders_above_10pct_bar_volume_main": 0,
+  "max_reference_bar_participation_main": 0.1000000127211043,
+  "all_input_hashes_unchanged": true,
+  "all_account_nav_and_cost_checks_passed": true,
+  "conclusions": {
+    "未跑赢同成本基准": 10,
+    "期末受限持仓，损益未全部实现": 6,
+    "测试期领先，统计证据不足": 2
+  }
+}
