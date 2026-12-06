@@ -1,0 +1,19 @@
+﻿dataset,dataset_cn,model,input_instruments,target_Q5_holdings,average_actual_holdings,holding_realization_ratio,partially_filled_orders,terminal_stock_count,diversification_status
+cn_daily,A股日频,Chronos,20,4,4.0,1.0,0,0,持仓数接近 Q5 目标
+cn_daily,A股日频,TimesNet,20,4,4.0,1.0,0,0,持仓数接近 Q5 目标
+cn_daily,A股日频,iTransformer,20,4,4.0,1.0,0,0,持仓数接近 Q5 目标
+us_daily,美股日频,Chronos,20,4,4.0,1.0,0,0,持仓数接近 Q5 目标
+us_daily,美股日频,TimesNet,20,4,4.0,1.0,0,0,持仓数接近 Q5 目标
+us_daily,美股日频,iTransformer,20,4,4.0,1.0,0,0,持仓数接近 Q5 目标
+crypto_daily,加密货币日频,Chronos,10,2,2.272727272727273,1.1363636363636365,287,1,期末仍有受限持仓
+crypto_daily,加密货币日频,TimesNet,10,2,2.118457300275482,1.059228650137741,150,2,期末仍有受限持仓
+crypto_daily,加密货币日频,iTransformer,10,2,2.231404958677686,1.115702479338843,277,1,期末仍有受限持仓
+cn_hourly,A股小时输入,Chronos,10,2,2.0,1.0,0,0,持仓数接近 Q5 目标
+cn_hourly,A股小时输入,TimesNet,10,2,2.0,1.0,0,0,持仓数接近 Q5 目标
+cn_hourly,A股小时输入,iTransformer,10,2,2.0,1.0,0,0,持仓数接近 Q5 目标
+us_hourly,美股小时输入,Chronos,10,2,2.0,1.0,0,0,持仓数接近 Q5 目标
+us_hourly,美股小时输入,TimesNet,10,2,2.0,1.0,0,0,持仓数接近 Q5 目标
+us_hourly,美股小时输入,iTransformer,10,2,2.0,1.0,0,0,持仓数接近 Q5 目标
+crypto_4h,加密4小时输入,Chronos,10,2,2.433333333333333,1.2166666666666666,84,1,期末仍有受限持仓
+crypto_4h,加密4小时输入,TimesNet,10,2,2.55,1.275,82,1,期末仍有受限持仓
+crypto_4h,加密4小时输入,iTransformer,10,2,2.6666666666666665,1.3333333333333333,115,2,期末仍有受限持仓
