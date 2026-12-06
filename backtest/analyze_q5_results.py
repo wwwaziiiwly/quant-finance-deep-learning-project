@@ -11,10 +11,15 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-ROOT=Path(__file__).resolve().parent.parent
+# 正式仓库结构：<project-root>/backtest/analyze_q5_results.py。
+# 因而 ROOT 是项目根目录，Q5 已完成的结果目录位于 backtest/outputs/五分组_qlib。
+BACKTEST_DIR=Path(__file__).resolve().parent
+ROOT=BACKTEST_DIR.parent
 parser=argparse.ArgumentParser(description='Analyze completed Qlib Q5 results')
-parser.add_argument('--project-root',type=Path,default=ROOT/'work/repository' if (ROOT/'work/repository').is_dir() else ROOT)
-parser.add_argument('--results',type=Path,default=ROOT/'outputs/Q5完整回测')
+parser.add_argument('--project-root',type=Path,default=ROOT,
+                    help='项目根目录；仅在原预测文件仍可访问时用于额外哈希复核')
+parser.add_argument('--results',type=Path,default=BACKTEST_DIR/'outputs/五分组_qlib',
+                    help='Q5 已完成回测结果目录')
 args=parser.parse_args()
 REPO=args.project_root.resolve()
 OUT=args.results.resolve()
@@ -45,8 +50,17 @@ assert metrics.terminal_stock_count.eq(0).all()
 assert len(list((OUT/'reports').glob('*.csv')))==144
 assert len(list((OUT/'trades').glob('*.csv')))==144
 assert len(list((OUT/'positions').glob('*.csv')))==144
+# 回测阶段已经保存输入指纹。分析阶段只读取既有结果；若原预测文件仍在当前 project-root，
+# 则顺带复核哈希；若结果包被单独交接而预测文件未随包携带，不应阻断报告重生成。
+input_fingerprint_status=[]
 for row in pd.read_csv(OUT/'audit/input_fingerprints.csv').itertuples():
-    assert hashlib.sha256((REPO/row.path).read_bytes()).hexdigest()==row.sha256
+    source=REPO/row.path
+    if source.is_file():
+        assert hashlib.sha256(source.read_bytes()).hexdigest()==row.sha256
+        input_fingerprint_status.append('verified')
+    else:
+        input_fingerprint_status.append('not_available_in_analysis_workspace')
+hashes_reverified=all(x=='verified' for x in input_fingerprint_status)
 
 def compare_results(metrics, returns):
     rows=[]; pairs=[]
@@ -274,7 +288,10 @@ status={'portfolios':216,'main_q5_portfolios':18,'all_base_groups':90,'benchmark
         'reference_beat_benchmark':int(reference_summary.relative_annual_return.gt(0).sum()),
         'orders_above_10pct_bar_volume_main':int(summary.orders_above_10pct_bar_volume.sum()),
         'max_reference_bar_participation_main':float(summary.max_reference_bar_participation.max()),
-        'all_input_hashes_unchanged':True,'all_account_nav_and_cost_checks_passed':True,
+        'input_hashes_reverified_in_this_analysis':hashes_reverified,
+        'input_hash_records':len(input_fingerprint_status),
+        'input_hashes_not_available_in_analysis_workspace':int(sum(x!='verified' for x in input_fingerprint_status)),
+        'all_account_nav_and_cost_checks_passed':True,
         'conclusions':summary.conclusion.value_counts().to_dict()}
 (OUT/'audit/validation_summary.json').write_text(json.dumps(status,ensure_ascii=False,indent=2))
 payload={'summary':summary.replace({np.nan:None}).to_dict('records'),
@@ -337,7 +354,7 @@ html_report=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>�
 <h2>执行与指标口径</h2><ul><li>每个账户初始资金1,000万，按所在市场本币计价。风险仓位99.5%，预留0.5%现金以支付换仓费用。不同货币的绝对盈亏不直接合并。</li><li>使用预测规定的 entry_time/exit_time 开盘价。目标组内等权，Qlib执行订单、交易单位取整、现金约束和期末清仓尝试。主表同时限制订单不超过上一已知记录及本期实际来源K线成交量的10%；后者仅限制成交，不参与选组。目标权重仅由执行前形成的 score 决定。</li><li>A股买入5 bps、卖出10 bps，最低每笔5元；美股买卖各5 bps；加密现货买卖各10 bps。另完整重跑零成本和双倍成本的Q5与基准账户，主表所有成本情景均施加相同容量上限。</li><li>A股日频使用 adj_open/raw_open 因子将复权持仓换算为原始股数后取整。分红送转通过复权价格代理处理，未单独重建逐项公司行动现金流。日内原始复权因子未提供，按1处理。</li><li>净收益逐期由实际账户净值计算，与 Qlib 的 return−cost 核对；起始买入费用归入第一持有区间，已成交的最终平仓费用计入最后区间；未能成交的期末持仓按最后开盘价计价，损益尚未全部实现。回撤含初始净值1。</li><li>年化收益=NAV终值^(365.25/实际跨度天数)−1；夏普采用零无风险利率、样本标准差和实际观察频次。相对年化收益按策略/基准净值比年化。完整表还含波动、Sortino、Calmar、换手、胜率、费用及订单数。</li><li>相对收益采用配对循环分块 bootstrap，区块长度5、5000次、固定种子；同时报告长度10结果，18项单侧检验以BH方法校正FDR。</li></ul>
 <h2>交易价值的边界</h2><p>全额成交参考模型中曾有订单超过来源K线全部成交额，因此它只作为比较参考。主表已施加10%历史/实际来源K线量双重上限并允许部分成交，仍有 {status['capacity_terminal_open_q5']} 个Q5组合在最后时点留下受限持仓。相关收益含未实现损益，不能当作已经全部兑现的利润。</p><p>容量上限是K线层面的近似，不能重建开盘竞价深度。尚未引入完整停牌/涨跌停规则、逐笔冲击、动态股票池或未来独立测试；期末残留持仓后续退出所需成本也未包含。实际实盘可交易价值仍需要前向验证。</p>
 <p>2024年末的短期上涨可能导致高频输入组合年化值很高。应优先比较同测试期的基准、累计收益、回撤和成本敏感性。确认可持续交易价值还需要独立未来数据、动态股票池、真实容量限制及纸面或小资金前向验证。</p>
-<h2>可复核文件</h2><p>完整CSV表、216份逐期Qlib报告、216份成交记录、216份持仓记录、分组样本、输入指纹、现金审计和环境版本均保存在结果包。原始预测未改写。</p>
+<h2>可复核文件</h2><p>完整CSV表、216份逐期Qlib报告、216份成交记录、216份持仓记录、分组样本、输入指纹、现金审计和环境版本均保存在结果包。原始预测未改写。本次仅重生成分析报告；若原始预测文件位于指定 project-root，会自动复核其哈希，否则保留回测时已保存的输入指纹记录而不阻断分析。</p>
 <h2>框架来源</h2><p><a href="https://qlib.readthedocs.io/en/latest/component/strategy.html">Qlib 策略及目标权重接口</a>；<a href="https://github.com/microsoft/qlib/tree/v0.9.7/qlib/backtest">Qlib 0.9.7 执行和账户实现</a>。实际运行版本为 pyqlib 0.9.7。</p></html>'''
 (OUT/'五分组回测分析报告.html').write_text(html_report,encoding='utf8')
 print(json.dumps(status,ensure_ascii=False,indent=2))
