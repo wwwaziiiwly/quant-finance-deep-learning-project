@@ -1,5 +1,19 @@
 # Qlib 五分组 / 十分组统一回测
 
+## 已实际验证的 Q5 完整入口
+
+在已安装 `backtest/requirements.txt` 依赖的 Python 3.12 环境中，从仓库根目录运行：
+
+```bash
+python backtest/run_q5_backtest.py
+```
+
+本入口现执行 216 个 Qlib 账户：完整 Q1–Q5 全额成交参考、同成本等权基准、Q5 的零/基础/双倍成本，以及带 10% 前期已知量和本期实际量双重上限的可成交性检验。容量约束结果为主表，全额成交仅作为参考。目标组内等权，现金缓冲为 0.5%，记录每笔真实模拟成交、部分成交和期末残留持仓。
+
+默认输出 `backtest/outputs/五分组_qlib/`。入口最后自动生成金融指标 CSV、净值图和 HTML 报告；容量约束账户的原始记录另在 `容量约束测试/` 下。本次已实际执行并核对 18 份输入指纹、账户净值、成本和现金约束。期末受限持仓按市价计价，不视作已全部兑现利润。
+
+下文保留的 `run_qlib_group_backtest.py` 是原通用 TopK 入口。Q5 主结果使用新的 `run_q5_complete.py` 和 `qlib_equal_weight.py`。若要与 Q10 比较，Q10 也需按相同等权、现金缓冲、基准成本和容量口径重跑。
+
 ## 这是什么
 
 `run_qlib_group_backtest.py` 在 **pyqlib 0.9.7** 环境中运行，通过 Qlib 的 `SimulatorExecutor` 和 `TopkDropoutStrategy` 完成实际交易执行。三个模型的正式 Test `score` 作为信号输入，Qlib 负责账户、持仓、成交、买卖成本、换手率和组合报告。
@@ -58,12 +72,12 @@ python backtest/run_qlib_group_backtest.py \
 五分组：
 
 ```bash
-python backtest/run_qlib_group_backtest.py \
-  --n-groups 5 \
-  --output backtest/outputs/五分组_qlib
+python backtest/run_q5_backtest.py
 ```
 
-如果需要指定其他项目副本，可额外传入 `--project-root /path/to/quant-finance-deep-learning-project`。输出路径相对于当前工作目录，也可以指定绝对路径。两次实验只改变分组数和输出目录。
+`run_q5_backtest.py` 固定使用五分组，复用统一 Qlib 引擎，默认输出到仓库的 `backtest/outputs/五分组_qlib/`。也可继续使用通用入口的 `--n-groups 5`。
+
+如果需要指定其他项目副本，可额外传入 `--project-root /path/to/quant-finance-deep-learning-project`。显式指定的输出路径相对于当前工作目录，也可以指定绝对路径。默认 Q5 输出始终位于所选仓库中。
 
 ## 输出文件
 

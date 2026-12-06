@@ -1,0 +1,6 @@
+# Verified with Python 3.12.16; full environment lock is in the result package.
+pyqlib==0.9.7
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==20.0.0
+matplotlib==3.11.2

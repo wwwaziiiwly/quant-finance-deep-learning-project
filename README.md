@@ -19,6 +19,7 @@
 │   ├── TimesNet/             # 代码及 results/
 │   └── iTransformer/         # 代码及 results/
 ├── backtest/
+│   ├── run_q5_backtest.py          # 固定五分组的便捷入口
 │   ├── run_qlib_group_backtest.py  # 正式 Qlib 五分组/十分组入口
 │   ├── run_group_backtest.py       # 共同样本与辅助分组分析
 │   ├── qlib_strategies.py
@@ -28,7 +29,7 @@
 │   └── outputs/                  # 回测运行后生成结果
 ├── report/
 │   ├── 模型结果分析/          # 附件中的两份 HTML 报告副本
-│   ├── 回测结果分析/          # 待补充
+│   ├── 回测结果分析/          # 五分组指标工作簿、HTML报告与完整包
 │   ├── 最终报告/              # 待补充
 │   └── PPT/                  # 待补充
 └── 分工说明.md                # 待填写实际成员与分工
@@ -73,4 +74,24 @@ Chronos 已有结果位于 `models/Chronos/formal-results-gpu/`。原模型 READ
 
 已补充 `backtest/` 中的统一 Qlib 回测代码、配置说明和协作说明。使用已安装 pyqlib 0.9.7 的 Python 环境，按 [回测运行说明](backtest/QLIB回测运行说明.md) 分别运行五分组和十分组。脚本默认从自身位置定位仓库根目录，并读取 `models/` 下的三模型预测。
 
-本次仅完成代码接入与路径检查；统一 Q5/Q10 正式回测产出、最终报告、PPT 和实际成员分工仍待补充。
+Q5 已完整执行并生成金融指标与审计文件，执行入口为 `backtest/run_q5_backtest.py`。主结果采用同成本基准及成交量约束；全额成交分组仅作参考。逐期结果位于 `backtest/outputs/五分组_qlib/`，指标工作簿、HTML报告和完整结果包位于 `report/回测结果分析/五分组/`。Q10、课程最终报告、PPT 和实际成员分工仍待补充。
+
+## 五分组回测成果
+
+- [金融指标工作簿](report/回测结果分析/五分组/五分组金融指标对比.xlsx)：10个工作表，包含年化收益、夏普、回撤、成本、持仓和统计检验。
+- [分析报告（HTML）](report/回测结果分析/五分组/五分组回测分析报告.html)。
+- [完整结果包](report/回测结果分析/五分组/Q5完整回测结果包.zip)：含代码、报表、审计与完整运行记录。
+- [逐期回测数据](backtest/outputs/五分组_qlib/)；[18个Q5组合的完整指标CSV](backtest/outputs/五分组_qlib/Q5金融指标完整对比.csv)。
+
+已执行并一键复现216个Qlib账户：144个全额成交分组/成本参考账户，加72个成交量受限Q5/基准/成本账户。主表采用成交量约束；全额成交结果仅作参考。
+
+18个Q5组合中8个获得正净收益，5个跑赢同成本等权基准，0个通过18项BH-FDR校正；6个加密货币组合期末仍有受限持仓，损益尚未全部实现。现有证据不能证明稳定实盘交易价值。高频输入测试仅覆盖约两个月，年化数值不能视为全年已实现业绩。
+
+使用已安装依赖的Python3.12环境，从仓库根目录运行：
+
+```bash
+python -m pip install -r backtest/requirements.txt
+python backtest/run_q5_backtest.py
+```
+
+运行会生成CSV、图表和HTML报告，不会重新训练模型。Q10若要与本结果比较，需要统一交易、费用、等权、现金缓冲和容量设定。
