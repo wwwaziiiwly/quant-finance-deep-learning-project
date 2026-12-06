@@ -120,9 +120,75 @@ groups.to_csv(OUT/'Q1-Q5分组指标.csv',index=False,encoding='utf-8-sig')
 stress=capacity_metrics.copy()
 stress.to_csv(OUT/'成本压力测试.csv',index=False,encoding='utf-8-sig')
 
+# Q5 的核心不是极端单标的选股，而是检验较分散的最高分位组合能否保留排序信号、
+# 在成交约束下实际持有足够标的，并对成本保持合理稳健性。
+input_audit=pd.read_csv(OUT/'input_audit.csv').set_index('dataset')
+
+# 1) 全额成交参考下的 Q1--Q5 分层诊断。它只用于检验预测排序，不能当作主表的可成交收益。
+layer_rows=[]
+for dataset in DATASETS:
+    for model in MODELS:
+        one=groups.query('dataset==@dataset and model==@model').sort_values('group')
+        rets=one.cumulative_return.to_numpy(float)
+        rho=pd.Series(np.arange(1,6)).corr(pd.Series(rets).rank(method='average'),method='pearson')
+        adjacent=int((np.diff(rets)>=0).sum())
+        layer_rows.append({
+            'dataset':dataset,'dataset_cn':NAMES[dataset],'model':model,
+            'Q1_cumulative_return':rets[0],'Q5_cumulative_return':rets[-1],
+            'Q5_minus_Q1_pp':(rets[-1]-rets[0])*100,
+            'spearman_group_return':rho,
+            'nondecreasing_adjacent_steps':adjacent,
+            'Q5_is_best_group':bool(rets[-1] >= rets.max()-1e-12),
+            'interpretation':'Q5 排序端最优' if rets[-1] >= rets.max()-1e-12 else '未呈现 Q5 端最优'
+        })
+layering=pd.DataFrame(layer_rows)
+layering.to_csv(OUT/'Q5分层单调性.csv',index=False,encoding='utf-8-sig')
+
+# 2) 分散化是否在容量约束后真正实现。Q5 在 20 标的横截面目标为 4 只，在 10 标的横截面目标为 2 只。
+diversification=summary.copy()
+diversification['input_instruments']=diversification.dataset.map(input_audit.instruments)
+diversification['target_Q5_holdings']=np.ceil(diversification.input_instruments/5).astype(int)
+diversification['average_actual_holdings']=diversification.average_holdings
+diversification['holding_realization_ratio']=diversification.average_actual_holdings/diversification.target_Q5_holdings
+diversification['partially_filled_orders']=diversification.partially_filled_orders
+diversification['terminal_stock_count']=diversification.terminal_stock_count
+diversification['diversification_status']=np.where(
+    diversification.terminal_stock_count.gt(0),'期末仍有受限持仓',
+    np.where(diversification.holding_realization_ratio.ge(.95),'持仓数接近 Q5 目标','成交后持仓数低于 Q5 目标'))
+div_cols=['dataset','dataset_cn','model','input_instruments','target_Q5_holdings','average_actual_holdings',
+          'holding_realization_ratio','partially_filled_orders','terminal_stock_count','diversification_status']
+diversification[div_cols].to_csv(OUT/'Q5分散化与实际持仓.csv',index=False,encoding='utf-8-sig')
+
+# 3) 成本压力：Q5 与同成本 EW 均在相同 10% 容量限制下重新执行。
+cost_rows=[]
+for dataset in DATASETS:
+    for model in MODELS:
+        for cost,label in [(0,'零成本'),(1,'基础成本'),(2,'双倍成本')]:
+            s=capacity_metrics.query('dataset==@dataset and model==@model and group==5 and cost_multiplier==@cost').iloc[0]
+            b=capacity_metrics.query('dataset==@dataset and model=="EW" and cost_multiplier==@cost').iloc[0]
+            cost_rows.append({'dataset':dataset,'dataset_cn':NAMES[dataset],'model':model,'cost_multiplier':cost,
+                              'cost_scenario':label,'strategy_cumulative_return':s.cumulative_return,
+                              'benchmark_cumulative_return':b.cumulative_return,
+                              'excess_cumulative_return_pp':(s.cumulative_return-b.cumulative_return)*100,
+                              'strategy_sharpe':s.sharpe_rf0,'terminal_stock_count':s.terminal_stock_count})
+cost_summary=pd.DataFrame(cost_rows)
+cost_summary.to_csv(OUT/'Q5成本敏感性.csv',index=False,encoding='utf-8-sig')
+
+# 4) 容量影响：将无容量限制的分组研究与主表的 10% 成交量上限 Q5 逐项配对。
+capacity_effect=reference_summary[['dataset','dataset_cn','model','cumulative_return','sharpe_rf0']].merge(
+    summary[['dataset','model','cumulative_return','sharpe_rf0','partially_filled_orders','terminal_stock_count']],
+    on=['dataset','model'],suffixes=('_reference_full_fill','_capacity_10pct'),validate='one_to_one')
+capacity_effect['capacity_impact_pp']=(capacity_effect.cumulative_return_capacity_10pct-
+                                       capacity_effect.cumulative_return_reference_full_fill)*100
+capacity_effect['capacity_sharpe_change']=(capacity_effect.sharpe_rf0_capacity_10pct-
+                                           capacity_effect.sharpe_rf0_reference_full_fill)
+capacity_effect.to_csv(OUT/'Q5容量约束影响.csv',index=False,encoding='utf-8-sig')
+
 figdir=OUT/'figures';figdir.mkdir(exist_ok=True)
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,
-                     'axes.grid':True,'grid.alpha':.2,'figure.facecolor':'white'})
+                     'axes.grid':True,'grid.alpha':.2,'figure.facecolor':'white',
+                     'font.sans-serif':['PingFang SC','Arial Unicode MS','DejaVu Sans'],
+                     'axes.unicode_minus':False})
 fig,axes=plt.subplots(2,3,figsize=(15,8),layout='constrained')
 for ax,dataset in zip(axes.ravel(),DATASETS):
     for model in ['EW']+MODELS:
@@ -148,6 +214,51 @@ for i,model in enumerate(MODELS):
         axes[i,j].set_title(f'{model}\n{dataset}',fontsize=9);axes[i,j].set_xticks(range(1,6),['Q1','Q2','Q3','Q4','Q5'])
         if j==0:axes[i,j].set_ylabel('Net return (%)')
 fig.savefig(figdir/'Q1-Q5收益分层.png',dpi=170);plt.close(fig)
+
+# 分层单调性摘要：正值表示最高分组 Q5 优于最低分组 Q1。
+fig,axes=plt.subplots(2,3,figsize=(15,8),layout='constrained')
+for ax,dataset in zip(axes.ravel(),DATASETS):
+    p=layering.query('dataset==@dataset').set_index('model').reindex(MODELS)
+    vals=p.Q5_minus_Q1_pp.to_numpy()
+    ax.bar(MODELS,vals,color=[COLORS[m] for m in MODELS])
+    ax.axhline(0,color='#444',linewidth=.7)
+    for i,(v,rho) in enumerate(zip(vals,p.spearman_group_return)):
+        ax.text(i,v+(1 if v>=0 else -1)*max(abs(vals).max()*.04,0.5),f'ρ={rho:.2f}',ha='center',
+                va='bottom' if v>=0 else 'top',fontsize=9)
+    ax.set_title(NAMES[dataset]);ax.set_ylabel('Q5 − Q1 cumulative return (pp)');ax.tick_params(axis='x',rotation=12)
+fig.savefig(figdir/'Q5分层单调性.png',dpi=170);plt.close(fig)
+
+# 成本敏感性：画策略相对同成本 EW 的累计超额收益，避免不同市场自身涨跌掩盖成本影响。
+fig,axes=plt.subplots(2,3,figsize=(15,8),layout='constrained')
+for ax,dataset in zip(axes.ravel(),DATASETS):
+    for model in MODELS:
+        p=cost_summary.query('dataset==@dataset and model==@model').sort_values('cost_multiplier')
+        ax.plot(['零成本','基础成本','双倍成本'],p.excess_cumulative_return_pp,marker='o',label=model,color=COLORS[model])
+    ax.axhline(0,color='#444',linewidth=.7);ax.set_title(NAMES[dataset]);ax.set_ylabel('Relative cumulative return (pp)')
+axes[0,0].legend(fontsize=9,ncol=3,loc='upper center',bbox_to_anchor=(1.55,1.28))
+fig.savefig(figdir/'Q5成本敏感性.png',dpi=170,bbox_inches='tight');plt.close(fig)
+
+# 容量影响：与同一模型、同一成本、无容量限制的 Q5 参考结果相比。
+fig,axes=plt.subplots(2,3,figsize=(15,8),layout='constrained')
+for ax,dataset in zip(axes.ravel(),DATASETS):
+    p=capacity_effect.query('dataset==@dataset').set_index('model').reindex(MODELS)
+    x=np.arange(len(MODELS));width=.36
+    ax.bar(x-width/2,p.cumulative_return_reference_full_fill*100,width,label='无容量限制参考',color='#9AAAB5')
+    ax.bar(x+width/2,p.cumulative_return_capacity_10pct*100,width,label='10%容量上限',color=[COLORS[m] for m in MODELS])
+    ax.axhline(0,color='#444',linewidth=.7);ax.set_xticks(x,MODELS,rotation=12);ax.set_title(NAMES[dataset]);ax.set_ylabel('Cumulative return (%)')
+axes[0,0].legend(fontsize=9,ncol=2,loc='upper center',bbox_to_anchor=(1.55,1.28))
+fig.savefig(figdir/'Q5容量约束影响.png',dpi=170,bbox_inches='tight');plt.close(fig)
+
+# 分散化的实际实现程度：目标 Q5 标的数与成交后平均持仓数。
+fig,axes=plt.subplots(2,3,figsize=(15,8),layout='constrained')
+for ax,dataset in zip(axes.ravel(),DATASETS):
+    p=diversification.query('dataset==@dataset').set_index('model').reindex(MODELS)
+    x=np.arange(len(MODELS));width=.36
+    ax.bar(x-width/2,p.target_Q5_holdings,width,label='Q5目标持仓数',color='#9AAAB5')
+    ax.bar(x+width/2,p.average_actual_holdings,width,label='实际平均持仓数',color=[COLORS[m] for m in MODELS])
+    ax.set_xticks(x,MODELS,rotation=12);ax.set_ylim(bottom=0);ax.set_title(NAMES[dataset]);ax.set_ylabel('Number of holdings')
+axes[0,0].legend(fontsize=9,ncol=2,loc='upper center',bbox_to_anchor=(1.55,1.28))
+fig.savefig(figdir/'Q5分散化与实际持仓.png',dpi=170,bbox_inches='tight');plt.close(fig)
 
 audit=pd.read_csv(OUT/'input_audit.csv')
 environment=json.loads((OUT/'容量约束测试/audit/run_environment.json').read_text())
@@ -184,6 +295,33 @@ body=table(summary,['dataset_cn','model','cumulative_return','annualized_return'
 def image_tag(name):
     encoded=base64.b64encode((figdir/name).read_bytes()).decode()
     return f'<img src="data:image/png;base64,{encoded}" alt="{html.escape(name)}">'
+
+def display_table(frame, columns, labels, formatters=None):
+    view=frame[columns].copy(); view.columns=labels
+    for key,func in (formatters or {}).items():
+        view[key]=view[key].map(func)
+    return view.to_html(index=False,escape=True,border=0,classes='metrics')
+
+layer_body=display_table(
+    layering,['dataset_cn','model','Q5_minus_Q1_pp','spearman_group_return','nondecreasing_adjacent_steps','Q5_is_best_group','interpretation'],
+    ['数据集','模型','Q5−Q1累计收益差','分组—收益秩相关','非递减相邻步数','Q5是否最高组','判断'],
+    {'Q5−Q1累计收益差':lambda v:f'{v:+.2f}pp','分组—收益秩相关':lambda v:f'{v:.2f}',
+     '非递减相邻步数':lambda v:f'{int(v)}/4','Q5是否最高组':lambda v:'是' if v else '否'})
+div_body=display_table(
+    diversification,['dataset_cn','model','input_instruments','target_Q5_holdings','average_actual_holdings','holding_realization_ratio','partially_filled_orders','terminal_stock_count','diversification_status'],
+    ['数据集','模型','输入标的数','Q5目标持仓数','实际平均持仓数','持仓实现比例','部分成交订单','期末受限持仓数','执行状态'],
+    {'Q5目标持仓数':lambda v:f'{int(v)}','实际平均持仓数':lambda v:f'{v:.2f}',
+     '持仓实现比例':lambda v:f'{v:.1%}','部分成交订单':lambda v:f'{int(v)}','期末受限持仓数':lambda v:f'{int(v)}'})
+cost_wide=cost_summary.pivot(index=['dataset_cn','model'],columns='cost_scenario',values='excess_cumulative_return_pp').reset_index()
+cost_body=display_table(
+    cost_wide,['dataset_cn','model','零成本','基础成本','双倍成本'],
+    ['数据集','模型','零成本相对EW','基础成本相对EW','双倍成本相对EW'],
+    {'零成本相对EW':lambda v:f'{v:+.2f}pp','基础成本相对EW':lambda v:f'{v:+.2f}pp','双倍成本相对EW':lambda v:f'{v:+.2f}pp'})
+capacity_body=display_table(
+    capacity_effect,['dataset_cn','model','cumulative_return_reference_full_fill','cumulative_return_capacity_10pct','capacity_impact_pp','partially_filled_orders','terminal_stock_count'],
+    ['数据集','模型','无容量限制参考收益','10%容量上限收益','容量影响','部分成交订单','期末受限持仓数'],
+    {'无容量限制参考收益':lambda v:f'{v:.2%}','10%容量上限收益':lambda v:f'{v:.2%}',
+     '容量影响':lambda v:f'{v:+.2f}pp','部分成交订单':lambda v:f'{int(v)}','期末受限持仓数':lambda v:f'{int(v)}'})
 html_report=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>五分组 Qlib 回测与交易价值</title>
 <style>body{{font-family:system-ui,"PingFang SC",sans-serif;color:#243440;max-width:1250px;margin:36px auto;padding:0 24px;line-height:1.65}}h1,h2{{color:#233B50}}.note{{background:#edf2f5;padding:16px;border-left:4px solid #336B87}}table{{border-collapse:collapse;width:100%;font-size:13px;margin:20px 0}}th{{background:#e8edf1}}td,th{{padding:8px;border-bottom:1px solid #ddd;text-align:right}}td:first-child,th:first-child{{text-align:left}}img{{width:100%;height:auto;margin:12px 0}}.scroll{{overflow:auto}}a{{color:#336B87}}</style>
 <h1>五分组 Qlib 回测与交易价值</h1><p>固定预测，独立现金账户。主表采用10%成交量上限的Q5目标组合与同约束基准；全额成交Q1–Q5作为分组参考。2026年12月6日运行。</p>
@@ -192,6 +330,10 @@ html_report=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>�
 <h2>净值与基准</h2>{image_tag('Q5净值与同成本基准.png')}
 <h2>累计净收益</h2>{image_tag('Q5累计净收益对比.png')}
 <h2>全额成交参考下的五分组表现</h2><p>以下分层用于预测排序研究，未施加容量限制，不等同于主表可成交收益。Q1 为最低预测分组，Q5 为最高预测分组。每一组均使用 Qlib 独立现金账户执行，所有组统一按基础成本扣费。</p>{image_tag('Q1-Q5收益分层.png')}
+<h2>Q5 的排序端检验</h2><p>五分组的重点是检查最高预测分位 Q5 是否稳定优于最低预测分位 Q1，而非只展示某一最高组的绝对收益。下表与图均来自全额成交的分层参考：Q5−Q1 为正、分组—收益秩相关为正、且 Q5 是五组最高者，才共同支持“预测排序向高分端聚集”的描述；它不替代容量约束下的主表结论。</p>{image_tag('Q5分层单调性.png')}<div class="scroll">{layer_body}</div>
+<h2>Q5 的分散化与实际持仓</h2><p>在20标的横截面中，Q5目标约持有4只；在10标的横截面中，目标约持有2只。图表比较目标标的数与容量约束后实际平均持仓数，用于判断“分散化”是否在交易执行后仍然成立。期末受限持仓表示最后时点的清仓订单未完全成交，相关损益尚未全部实现。</p>{image_tag('Q5分散化与实际持仓.png')}<div class="scroll">{div_body}</div>
+<h2>成本敏感性</h2><p>零成本、基础成本和双倍成本下，策略与等权基准均使用相同10%容量约束并重新执行。纵轴及下表是相对同成本基准的累计超额收益，而非跨市场绝对收益；随着成本提高显著下降的组合，应被视为交易优势对成本敏感。</p>{image_tag('Q5成本敏感性.png')}<div class="scroll">{cost_body}</div>
+<h2>容量约束影响</h2><p>此处逐项比较无容量限制的分层参考与主表10%成交量上限结果。它说明候选信号在可成交约束下损失了多少表现；无容量限制参考仅用于诊断，正式交易判断仍以10%容量上限主表为准。</p>{image_tag('Q5容量约束影响.png')}<div class="scroll">{capacity_body}</div>
 <h2>执行与指标口径</h2><ul><li>每个账户初始资金1,000万，按所在市场本币计价。风险仓位99.5%，预留0.5%现金以支付换仓费用。不同货币的绝对盈亏不直接合并。</li><li>使用预测规定的 entry_time/exit_time 开盘价。目标组内等权，Qlib执行订单、交易单位取整、现金约束和期末清仓尝试。主表同时限制订单不超过上一已知记录及本期实际来源K线成交量的10%；后者仅限制成交，不参与选组。目标权重仅由执行前形成的 score 决定。</li><li>A股买入5 bps、卖出10 bps，最低每笔5元；美股买卖各5 bps；加密现货买卖各10 bps。另完整重跑零成本和双倍成本的Q5与基准账户，主表所有成本情景均施加相同容量上限。</li><li>A股日频使用 adj_open/raw_open 因子将复权持仓换算为原始股数后取整。分红送转通过复权价格代理处理，未单独重建逐项公司行动现金流。日内原始复权因子未提供，按1处理。</li><li>净收益逐期由实际账户净值计算，与 Qlib 的 return−cost 核对；起始买入费用归入第一持有区间，已成交的最终平仓费用计入最后区间；未能成交的期末持仓按最后开盘价计价，损益尚未全部实现。回撤含初始净值1。</li><li>年化收益=NAV终值^(365.25/实际跨度天数)−1；夏普采用零无风险利率、样本标准差和实际观察频次。相对年化收益按策略/基准净值比年化。完整表还含波动、Sortino、Calmar、换手、胜率、费用及订单数。</li><li>相对收益采用配对循环分块 bootstrap，区块长度5、5000次、固定种子；同时报告长度10结果，18项单侧检验以BH方法校正FDR。</li></ul>
 <h2>交易价值的边界</h2><p>全额成交参考模型中曾有订单超过来源K线全部成交额，因此它只作为比较参考。主表已施加10%历史/实际来源K线量双重上限并允许部分成交，仍有 {status['capacity_terminal_open_q5']} 个Q5组合在最后时点留下受限持仓。相关收益含未实现损益，不能当作已经全部兑现的利润。</p><p>容量上限是K线层面的近似，不能重建开盘竞价深度。尚未引入完整停牌/涨跌停规则、逐笔冲击、动态股票池或未来独立测试；期末残留持仓后续退出所需成本也未包含。实际实盘可交易价值仍需要前向验证。</p>
 <p>2024年末的短期上涨可能导致高频输入组合年化值很高。应优先比较同测试期的基准、累计收益、回撤和成本敏感性。确认可持续交易价值还需要独立未来数据、动态股票池、真实容量限制及纸面或小资金前向验证。</p>
