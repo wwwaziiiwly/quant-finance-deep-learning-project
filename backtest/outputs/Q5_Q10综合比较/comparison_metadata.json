@@ -1,0 +1,9 @@
+{
+  "q5_metrics_source": "/Users/wwwazi/Desktop/量化金融与深度学习期末项目/backtest/outputs/五分组_qlib/容量约束测试/portfolio_metrics_all.csv",
+  "q10_metrics_source": "/Users/wwwazi/Desktop/量化金融与深度学习期末项目/backtest/outputs/十分组_qlib/容量约束测试/portfolio_metrics_all.csv",
+  "q5_results": "/Users/wwwazi/Desktop/量化金融与深度学习期末项目/backtest/outputs/五分组_qlib",
+  "q10_results": "/Users/wwwazi/Desktop/量化金融与深度学习期末项目/backtest/outputs/十分组_qlib",
+  "pairs": 18,
+  "q10_return_better_pairs": 9,
+  "q5_return_better_pairs": 9
+}
