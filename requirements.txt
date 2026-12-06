@@ -1,0 +1,4 @@
+# References the original dependency lists supplied with each model.
+-r models/Chronos/requirements.txt
+-r models/TimesNet/requirements.txt
+-r models/iTransformer/requirements.txt

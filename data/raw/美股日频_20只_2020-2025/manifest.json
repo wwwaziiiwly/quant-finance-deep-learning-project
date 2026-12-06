@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "market": "US",
+  "requested_start": "2020-01-01",
+  "requested_end": "2025-12-31",
+  "generated_at_utc": "2026-12-01T09:37:21.625191+00:00",
+  "row_count": 30160,
+  "instrument_count": 20,
+  "source": {
+    "name": "Nasdaq.com",
+    "website": "https://www.nasdaq.com/market-activity/stocks",
+    "docs": "https://www.nasdaq.com/market-activity/stocks/aapl/historical",
+    "access": "https://api.nasdaq.com/api/quote/{symbol}/historical?assetclass=stocks&fromdate=2020-01-01&todate=2025-12-31&limit=5000",
+    "price_note": "主 OHLCV 采用 Nasdaq 网站发布口径。AAPL 2020-01-02 close=75.0875，观察到拆股重述；未验证全部公司行动，未自行重建不复权价或现金分红总回报，adj_* 留空。2023-06-05 七条高低价范围经腾讯前复权序列的开盘价=极值关系核验后，将 Nasdaq 自身开盘价纳入高低范围，见 corrections.csv。未跨源替换绝对价格。"
+  },
+  "selection": "fixed_representative_convenience_sample",
+  "quality_report": "quality_report.json",
+  "schema": "schema.json",
+  "downloaded_at_utc_min": "2026-12-01T09:28:54.303558+00:00",
+  "downloaded_at_utc_max": "2026-12-01T09:29:01.025658+00:00",
+  "libraries": {
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "pyarrow": "25.0.1",
+    "requests": "2.34.2",
+    "exchange-calendars": "4.13.4"
+  },
+  "files": {
+    "README.txt": {
+      "sha256": "52a2d618436147b2db5be12a73d87d9a07a1894e5583d185f0c8d366f3455481",
+      "size_bytes": 3834
+    },
+    "calendar.csv": {
+      "sha256": "12359d220b3511240b52c5a096617c235e2af9e981aebb85f260f9d8a802cf80",
+      "size_bytes": 79964
+    },
+    "corrections.csv": {
+      "sha256": "5a7735dffe2952c2fc4cee4af6d79bbbbe0c13b3c0408b78ff9a1f2dc7dcbb34",
+      "size_bytes": 2845
+    },
+    "coverage.csv": {
+      "sha256": "ada4a25375952cc490a7cead57d6567b78d15a18965f5054e2a5f5291fc79dcf",
+      "size_bytes": 1414
+    },
+    "daily.csv": {
+      "sha256": "ef10116926fb6b434c5054a6b59e2536d506f089b7a290adccf89317dd1f87c3",
+      "size_bytes": 6601561
+    },
+    "daily.parquet": {
+      "sha256": "a0840f23983e1665a0db16a44c2051a84d0b69e7c6f9a4f1ec80bbffb1703426",
+      "size_bytes": 799919
+    },
+    "download.py": {
+      "sha256": "30979689568dfc676da2ad2ae84045b47708f3521ba2daea89196339d2745860",
+      "size_bytes": 6886
+    },
+    "instruments.csv": {
+      "sha256": "f76edc0e482d4f528d0141cbef9a5233a2dba02cbf681a2434003d5306cbdb14",
+      "size_bytes": 1710
+    },
+    "quality_report.json": {
+      "sha256": "8068ea5c3f21c7cc660783c9aad38e4e547f12230783ce830a4eb2861fd3fdf2",
+      "size_bytes": 998
+    },
+    "requirements.txt": {
+      "sha256": "058d0e6e58cbda1e0462c07b4c95ba44f9fa158f32be239f7664465ec629e720",
+      "size_bytes": 67
+    },
+    "schema.json": {
+      "sha256": "bee0f8c729f10af385df06dd4f7c95877005b2372eb316e5ef4b706b2378e463",
+      "size_bytes": 3776
+    },
+    "source_responses/AAPL.json": {
+      "sha256": "112b77d70fbba7f4057b28563dfb304064e03e072796f3890f95a96d8fbe76be",
+      "size_bytes": 170665
+    },
+    "source_responses/AMZN.json": {
+      "sha256": "a2b8c7b43196b5fc4b4918c1c71103e6251cd0fefd667cc76df1c1bded1a9641",
+      "size_bytes": 172416
+    },
+    "source_responses/BAC.json": {
+      "sha256": "05f88cd0f78ad2a131c148cc2b8e92a0f950791a0223788ef6aaf8b154d4188d",
+      "size_bytes": 164108
+    },
+    "source_responses/CAT.json": {
+      "sha256": "b99900998a5235389ec582330bd2f6cb92e5f0dda5116ba2e8972b4963e47550",
+      "size_bytes": 168581
+    },
+    "source_responses/COST.json": {
+      "sha256": "708e4c3e05ad5ec4e73c4463babeedc6e5a43552e9d4683670945327498aa437",
+      "size_bytes": 169258
+    },
+    "source_responses/CVX.json": {
+      "sha256": "3d48a5a513bf2dff8531156282cb3cdcfd35750a3a5ce0ad63cad23af0940e8b",
+      "size_bytes": 167859
+    },
+    "source_responses/DIS.json": {
+      "sha256": "70d6bf350e99316416e05fc58e028c65f574431334f0566abee50e3a2e7c4d2f",
+      "size_bytes": 167579
+    },
+    "source_responses/GOOGL.json": {
+      "sha256": "3ff3ce61e22cd504c8b1ada4247e00a1e5ad58eda1ebafe6b8002112178acc32",
+      "size_bytes": 171809
+    },
+    "source_responses/JNJ.json": {
+      "sha256": "52aec81faa52b1ef5860af13ca2b55ccc81255a050d13ad0f77ac9d862a4219e",
+      "size_bytes": 168630
+    },
+    "source_responses/JPM.json": {
+      "sha256": "8c075970363d7ea0993251094446745fae0f44dcc24b3091140e208768ba10b2",
+      "size_bytes": 168884
+    },
+    "source_responses/KO.json": {
+      "sha256": "744440dc9394c1f619cc661d6bf7918930fcefe3130ddfec8fd1e8c33d2642e2",
+      "size_bytes": 163926
+    },
+    "source_responses/META.json": {
+      "sha256": "422435c4f55a438e2316f9a964a063055f5f6cf3b9804640b55079bdd3dec72d",
+      "size_bytes": 170180
+    },
+    "source_responses/MSFT.json": {
+      "sha256": "f80d90c24a7c553eed50b80786c951910b57cd9d02ac45372500b0be506e2b43",
+      "size_bytes": 170109
+    },
+    "source_responses/NVDA.json": {
+      "sha256": "7572eeec2a6203d123219665a343b9539d79bd059fe0cb72292573d3349d6d22",
+      "size_bytes": 171129
+    },
+    "source_responses/PG.json": {
+      "sha256": "650ddc348f42134eba2342db8019cf119a06618bb44985fe60e07cbb72367a24",
+      "size_bytes": 168586
+    },
+    "source_responses/TSLA.json": {
+      "sha256": "8a52e598032a1ebafa05727aa3dea9672a101877249018af5e7c8942c107f0c5",
+      "size_bytes": 173877
+    },
+    "source_responses/UNH.json": {
+      "sha256": "4cf389a1d99a724676691b31fbbc3576a7c0e2f0b83b6c311bd57084ac3abec7",
+      "size_bytes": 168638
+    },
+    "source_responses/V.json": {
+      "sha256": "f5a00b1ca188581f71d9dce9015d826723ebc128dabd2119a5f8401a20637950",
+      "size_bytes": 168626
+    },
+    "source_responses/WMT.json": {
+      "sha256": "23eb1575902b10267db2cad6066c72b66fae99713d465f27a94573d80f56e562",
+      "size_bytes": 169699
+    },
+    "source_responses/XOM.json": {
+      "sha256": "951c9b9cb28d5cc5389c9fb2cf6e85fc699b9500bc38b7ce61403f7f7201582c",
+      "size_bytes": 167209
+    },
+    "source_responses/crosscheck/BAC_tencent_qfq.json": {
+      "sha256": "54da6972ab87826e36ef6692a350ded5002932a54dd69576a33ba47e15d6afcb",
+      "size_bytes": 8461
+    },
+    "source_responses/crosscheck/CAT_tencent_qfq.json": {
+      "sha256": "36b4da4554aa82f606bd29523e6704144a2b427c68fd564e59131b430a3cbdcc",
+      "size_bytes": 8747
+    },
+    "source_responses/crosscheck/CVX_tencent_qfq.json": {
+      "sha256": "974e1b2212f329b953cda77e95c316b842f535afa5b802cb3cd62745228adf73",
+      "size_bytes": 8766
+    },
+    "source_responses/crosscheck/JNJ_tencent_qfq.json": {
+      "sha256": "17310bd9b1550266b2f45e8100048579ae4d9e9c67c545059975ff9f27cfdbb9",
+      "size_bytes": 8751
+    },
+    "source_responses/crosscheck/JPM_tencent_qfq.json": {
+      "sha256": "a2ae68502d9c59bc288990fe339361fe2000d80c665e1352ee5587988a4d3611",
+      "size_bytes": 8720
+    },
+    "source_responses/crosscheck/WMT_tencent_qfq.json": {
+      "sha256": "1aefa150bc16d7819704b3e67ff90863a4ea3990902f85e75ee975377aa292a8",
+      "size_bytes": 8189
+    },
+    "source_responses/crosscheck/XOM_tencent_qfq.json": {
+      "sha256": "0397cf985f59fc35adab961a588e4bdc23337509a14057705e5e1be32a8cf0d9",
+      "size_bytes": 8602
+    }
+  }
+}

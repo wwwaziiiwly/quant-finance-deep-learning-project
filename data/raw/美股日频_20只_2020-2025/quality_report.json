@@ -1,0 +1,34 @@
+{
+  "rows": 30160,
+  "instruments": 20,
+  "expected_sessions_per_instrument": 1508,
+  "first_session": "2020-01-02",
+  "last_session": "2025-12-31",
+  "duplicate_keys": 0,
+  "missing_sessions_total": 0,
+  "unexpected_sessions_total": 0,
+  "numeric_issue_counts": {
+    "missing_ohlcv_on_nonsuspended_rows": 0,
+    "nonpositive_price": 0,
+    "ohlc_inconsistent": 0,
+    "negative_volume": 0,
+    "missing_session_time": 0
+  },
+  "suspended_rows_with_source_missing_ohlcv": 0,
+  "source_ohlc_range_anomalies_reconciled": 7,
+  "reconciliation_audit": "corrections.csv",
+  "is_tradable_false": 0,
+  "unavailable_fields": {
+    "turnover": 30160,
+    "adj_open": 30160,
+    "adj_high": 30160,
+    "adj_low": 30160,
+    "adj_close": 30160,
+    "adj_factor_to_source": 30160,
+    "is_st": 30160,
+    "trade_count": 30160
+  },
+  "calendar_source": "exchange_calendars 4.13.4 XNYS (also applied to selected Nasdaq-listed stocks)",
+  "data_not_filled": true,
+  "rows_not_dropped_for_missing_session": true
+}

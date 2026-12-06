@@ -1,0 +1,59 @@
+{
+  "dataset": "crypto_daily",
+  "aligned": true,
+  "price_field": "open",
+  "raw_market_times": 2192,
+  "instruments": 10,
+  "samples": 63450,
+  "horizons": [
+    "1",
+    "5",
+    "trade"
+  ],
+  "rows_by_split": {
+    "train": 41780,
+    "valid": 10850,
+    "test": 10820
+  },
+  "chronos_sample_sha256": "42ddcd6a3c36c87d940c48b424c31b87e5dc8338e627802f1e140b81064b6da3",
+  "timesnet_sample_sha256": "3173df616f4b5d10725ac97e84fc3c061344f63b0f43716e546953efea257533",
+  "team_data_logic_sha256": "79172cc5f6399c4a47db37c8cd8ee2947a131b01a2e6cd512ae2e2ea520a1ecd",
+  "maximum_recomputed_label_difference": 1.7763568394002505e-15,
+  "seed": 42,
+  "batch_dates": 64,
+  "max_epochs": 15,
+  "patience": 4,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "epochs": 7,
+  "selected_epoch": 3,
+  "training_dates": 1394,
+  "training_seconds": 1.1731718000373803,
+  "selection_rule": "highest validation horizon=1 Rank IC; lowest MAE breaks ties",
+  "configuration": {
+    "input_mode": "single_asset",
+    "lookback": 64,
+    "forecast_steps": 7,
+    "hidden_size": 96,
+    "attention_heads": 4,
+    "ffn_width": 160,
+    "layers": 1,
+    "dropout": 0.1,
+    "parameters": 75719,
+    "return_scale": 0.05241556093096733,
+    "scale_fit_split": "train",
+    "instruments": [
+      "CRYPTO.BINANCE.ADAUSDT",
+      "CRYPTO.BINANCE.BCHUSDT",
+      "CRYPTO.BINANCE.BNBUSDT",
+      "CRYPTO.BINANCE.BTCUSDT",
+      "CRYPTO.BINANCE.ETHUSDT",
+      "CRYPTO.BINANCE.LINKUSDT",
+      "CRYPTO.BINANCE.LTCUSDT",
+      "CRYPTO.BINANCE.TRXUSDT",
+      "CRYPTO.BINANCE.XLMUSDT",
+      "CRYPTO.BINANCE.XRPUSDT"
+    ]
+  }
+}

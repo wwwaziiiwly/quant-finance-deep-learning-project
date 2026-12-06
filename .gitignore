@@ -1,7 +1,10 @@
-# Python cache
+# Python cache and macOS metadata
 __pycache__/
 *.py[cod]
 .DS_Store
+._*
+__MACOSX/
 
-# Large local-only Chronos checkpoints
-Chronos/formal-results-gpu/*/checkpoint/model.safetensors
+# Local Python environments
+.venv/
+venv/

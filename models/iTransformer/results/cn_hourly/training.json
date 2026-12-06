@@ -1,0 +1,59 @@
+{
+  "dataset": "cn_hourly",
+  "aligned": true,
+  "price_field": "open",
+  "raw_market_times": 968,
+  "instruments": 10,
+  "samples": 20010,
+  "horizons": [
+    "1",
+    "4",
+    "trade"
+  ],
+  "rows_by_split": {
+    "train": 13030,
+    "valid": 3220,
+    "test": 3760
+  },
+  "chronos_sample_sha256": "bf2aceca54342076391e41234e4f94a7ad2f47af917609155074744001f06e06",
+  "timesnet_sample_sha256": "53949c066f4a2221a455c5fa76b1eee2c2cd2306f7587b297c36cdf98e23c2cf",
+  "team_data_logic_sha256": "79172cc5f6399c4a47db37c8cd8ee2947a131b01a2e6cd512ae2e2ea520a1ecd",
+  "maximum_recomputed_label_difference": 8.881784197001252e-16,
+  "seed": 42,
+  "batch_dates": 64,
+  "max_epochs": 15,
+  "patience": 4,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "epochs": 6,
+  "selected_epoch": 2,
+  "training_dates": 581,
+  "training_seconds": 0.4365955999819562,
+  "selection_rule": "highest validation horizon=1 Rank IC; lowest MAE breaks ties",
+  "configuration": {
+    "input_mode": "single_asset",
+    "lookback": 64,
+    "forecast_steps": 6,
+    "hidden_size": 96,
+    "attention_heads": 4,
+    "ffn_width": 160,
+    "layers": 1,
+    "dropout": 0.1,
+    "parameters": 75622,
+    "return_scale": 0.012979928404092789,
+    "scale_fit_split": "train",
+    "instruments": [
+      "SH600519",
+      "SH601012",
+      "SH601360",
+      "SH603019",
+      "SZ000858",
+      "SZ000977",
+      "SZ002230",
+      "SZ300059",
+      "SZ300308",
+      "SZ300750"
+    ]
+  }
+}

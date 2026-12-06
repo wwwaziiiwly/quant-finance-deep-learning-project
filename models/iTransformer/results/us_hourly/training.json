@@ -1,0 +1,59 @@
+{
+  "dataset": "us_hourly",
+  "aligned": true,
+  "price_field": "open",
+  "raw_market_times": 1755,
+  "instruments": 10,
+  "samples": 35920,
+  "horizons": [
+    "1",
+    "4",
+    "trade"
+  ],
+  "rows_by_split": {
+    "train": 23660,
+    "valid": 6340,
+    "test": 5920
+  },
+  "chronos_sample_sha256": "99a480fe533e3cfc0cbfbff062b6e4f9c3473164cd8cf12af6da1871f6793231",
+  "timesnet_sample_sha256": "88621c19d937d3945636d8b106d750ce1bd4f4ecb50ce7863cf420e58754bba6",
+  "team_data_logic_sha256": "79172cc5f6399c4a47db37c8cd8ee2947a131b01a2e6cd512ae2e2ea520a1ecd",
+  "maximum_recomputed_label_difference": 8.881784197001252e-16,
+  "seed": 42,
+  "batch_dates": 64,
+  "max_epochs": 15,
+  "patience": 4,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "epochs": 5,
+  "selected_epoch": 1,
+  "training_dates": 1106,
+  "training_seconds": 0.6843529000179842,
+  "selection_rule": "highest validation horizon=1 Rank IC; lowest MAE breaks ties",
+  "configuration": {
+    "input_mode": "single_asset",
+    "lookback": 64,
+    "forecast_steps": 9,
+    "hidden_size": 96,
+    "attention_heads": 4,
+    "ffn_width": 160,
+    "layers": 1,
+    "dropout": 0.1,
+    "parameters": 75913,
+    "return_scale": 0.009693664498627186,
+    "scale_fit_split": "train",
+    "instruments": [
+      "AAPL",
+      "AMD",
+      "AMZN",
+      "GOOG",
+      "GOOGL",
+      "META",
+      "MSFT",
+      "NFLX",
+      "NVDA",
+      "TSLA"
+    ]
+  }
+}

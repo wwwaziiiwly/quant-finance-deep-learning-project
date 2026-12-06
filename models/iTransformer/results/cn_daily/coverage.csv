@@ -1,0 +1,10 @@
+split,horizon,samples
+test,1,4746
+test,5,4666
+test,trade,4746
+train,1,17871
+train,5,17791
+train,trade,17871
+valid,1,4800
+valid,5,4720
+valid,trade,4800

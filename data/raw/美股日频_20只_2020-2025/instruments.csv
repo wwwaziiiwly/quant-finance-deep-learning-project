@@ -1,0 +1,21 @@
+﻿instrument,symbol,asset_name,market,venue,currency,price_basis,volume_basis
+US.AAPL,AAPL,Apple,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.AMZN,AMZN,Amazon,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.BAC,BAC,Bank of America,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.CAT,CAT,Caterpillar,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.COST,COST,Costco,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.CVX,CVX,Chevron,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.DIS,DIS,Walt Disney,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.GOOGL,GOOGL,Alphabet Class A,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.JNJ,JNJ,Johnson & Johnson,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.JPM,JPM,JPMorgan Chase,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.KO,KO,Coca-Cola,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.META,META,Meta Platforms,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.MSFT,MSFT,Microsoft,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.NVDA,NVDA,NVIDIA,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.PG,PG,Procter & Gamble,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.TSLA,TSLA,Tesla,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.UNH,UNH,UnitedHealth,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.V,V,Visa,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.WMT,WMT,Walmart,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares
+US.XOM,XOM,Exxon Mobil,US,US_COMPOSITE,USD,nasdaq_reported,nasdaq_reported_shares

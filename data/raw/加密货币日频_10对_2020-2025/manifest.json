@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "market": "CRYPTO",
+  "requested_start": "2020-01-01",
+  "requested_end": "2025-12-31",
+  "generated_at_utc": "2026-12-01T09:37:26.365853+00:00",
+  "row_count": 21920,
+  "instrument_count": 10,
+  "source": {
+    "name": "Binance Public Market Data",
+    "website": "https://data.binance.vision/",
+    "docs": "https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md",
+    "access": "https://data-api.binance.vision/api/v3/klines interval=1d timeZone=0 limit=1000 startTime/endTime (ms)",
+    "price_note": "币安现货，报价币 USDT，UTC 自然日，无股票复权。使用 REST 默认毫秒时间戳，不套用归档文件自2025年改用微秒的规则。"
+  },
+  "selection": "fixed_representative_convenience_sample",
+  "quality_report": "quality_report.json",
+  "schema": "schema.json",
+  "downloaded_at_utc_min": "2026-12-01T09:28:55.505988+00:00",
+  "downloaded_at_utc_max": "2026-12-01T09:29:02.165144+00:00",
+  "libraries": {
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "pyarrow": "25.0.1",
+    "requests": "2.34.2",
+    "exchange-calendars": "4.13.4"
+  },
+  "files": {
+    "README.txt": {
+      "sha256": "58bb305282d4cbd4f60a2cefd23bfccfdd789af4c264b075684ec57b13e8df78",
+      "size_bytes": 3589
+    },
+    "calendar.csv": {
+      "sha256": "da60f423e9d0c2b37676bae91bdf1aa11a138ccc75fcb5d8162cbef05a926751",
+      "size_bytes": 116216
+    },
+    "coverage.csv": {
+      "sha256": "3862c6766f472b51c1cda5ac6bc1ce831138806f231582b791dfcbb4dbffada0",
+      "size_bytes": 966
+    },
+    "daily.csv": {
+      "sha256": "11126d9a4d937063f12fc2d25a94f790711e2928da1d607a8093e12c266450ac",
+      "size_bytes": 6595158
+    },
+    "daily.parquet": {
+      "sha256": "f57063ad31cff88a8d082929ef0f757b0bcea88dbedebee26671b23c3fcd6b47",
+      "size_bytes": 1547995
+    },
+    "download.py": {
+      "sha256": "30979689568dfc676da2ad2ae84045b47708f3521ba2daea89196339d2745860",
+      "size_bytes": 6886
+    },
+    "instruments.csv": {
+      "sha256": "7a278a8010c2f9e92568b71a09fa0e9f0b9dae6a0b5b634da0a4fd43423c45ee",
+      "size_bytes": 1062
+    },
+    "quality_report.json": {
+      "sha256": "b95552c18501a49ccfffaf1ffeca9fe3a07d62a320975ce9146ca4be113f46b4",
+      "size_bytes": 754
+    },
+    "requirements.txt": {
+      "sha256": "058d0e6e58cbda1e0462c07b4c95ba44f9fa158f32be239f7664465ec629e720",
+      "size_bytes": 67
+    },
+    "schema.json": {
+      "sha256": "bee0f8c729f10af385df06dd4f7c95877005b2372eb316e5ef4b706b2378e463",
+      "size_bytes": 3776
+    },
+    "source_responses/ADAUSDT_1577836800000.json": {
+      "sha256": "d8cb21c253597e1744b74ce5170f76df97121294349f55c4e9a8eda672d947ad",
+      "size_bytes": 175418
+    },
+    "source_responses/ADAUSDT_1664236800000.json": {
+      "sha256": "304c550622990e2e9d894767b655ee87ccacefda2d50c955bc6a6cd0c90cebe8",
+      "size_bytes": 173735
+    },
+    "source_responses/ADAUSDT_1750636800000.json": {
+      "sha256": "451b9bfe9ed51c152eb2b80b4aaffc9a98d6b5e8c5e9fea72fbdcf2f5d6243be",
+      "size_bytes": 33711
+    },
+    "source_responses/BCHUSDT_1577836800000.json": {
+      "sha256": "0cb95a24d7c730c5732518ba999a1f1adf9fbc261c41a838b201a8c9f14098e9",
+      "size_bytes": 175580
+    },
+    "source_responses/BCHUSDT_1664236800000.json": {
+      "sha256": "e8c22c8ad071c7f8d8db29e3896eebcb954befeff3d17e90a9455ee70341f412",
+      "size_bytes": 173888
+    },
+    "source_responses/BCHUSDT_1750636800000.json": {
+      "sha256": "f5a428b4eb80d39dcabc9d780eba1d639da1e01ae67f9fab1d9bf4377cafc0ae",
+      "size_bytes": 33737
+    },
+    "source_responses/BNBUSDT_1577836800000.json": {
+      "sha256": "ffedf629b911a619f5b50bd893db2a28b480e8d405e7e5b6675198011ec51474",
+      "size_bytes": 178027
+    },
+    "source_responses/BNBUSDT_1664236800000.json": {
+      "sha256": "25365259ae1f0a074ae952029aa578a40d3d8eb24be9aeb376d83a5f4c71e572",
+      "size_bytes": 178190
+    },
+    "source_responses/BNBUSDT_1750636800000.json": {
+      "sha256": "02e9ba0e78a1274ba5686968fae7082ad58081f807f4282309d264d1de831545",
+      "size_bytes": 34644
+    },
+    "source_responses/BTCUSDT_1577836800000.json": {
+      "sha256": "989cbb726d9761ecdccb8170d32a165e4694e5851e105ff7e5c1b42f62ffb97e",
+      "size_bytes": 186435
+    },
+    "source_responses/BTCUSDT_1664236800000.json": {
+      "sha256": "c9ef408ebc4151d0f97f282d1ddf119020985fe5e825fb44000697840c93b28a",
+      "size_bytes": 187683
+    },
+    "source_responses/BTCUSDT_1750636800000.json": {
+      "sha256": "4e31ae4a77a767609a5f6664070974dfa55c6eec105cd7298bfb2b796beb8196",
+      "size_bytes": 36542
+    },
+    "source_responses/ETHUSDT_1577836800000.json": {
+      "sha256": "4776c69a12daab452931a7e53cd7e94eff10cb6893da8f184627540c394fbaca",
+      "size_bytes": 182882
+    },
+    "source_responses/ETHUSDT_1664236800000.json": {
+      "sha256": "7d65693123a2add9b55d85a1df0de08d2fdcaecc60e9d4b67b97ff7a82d95627",
+      "size_bytes": 184028
+    },
+    "source_responses/ETHUSDT_1750636800000.json": {
+      "sha256": "9946f5127d291be84b299f336239bfa63881229727cca841c8bfe01a1e732f52",
+      "size_bytes": 35764
+    },
+    "source_responses/LINKUSDT_1577836800000.json": {
+      "sha256": "b849a930fb7ca623fd5a4f85580b7f63040e722089bd4aba0319165f9ea40e61",
+      "size_bytes": 174307
+    },
+    "source_responses/LINKUSDT_1664236800000.json": {
+      "sha256": "3f449a260166ff458660c5180e141893cdab6e0276323b39c179946378120d93",
+      "size_bytes": 173198
+    },
+    "source_responses/LINKUSDT_1750636800000.json": {
+      "sha256": "6af040d2d2c7a90f64d1730a8e26c33ecc7a55415d7a78b111d73f0a77c3fb83",
+      "size_bytes": 33798
+    },
+    "source_responses/LTCUSDT_1577836800000.json": {
+      "sha256": "1a4bbee3f9c30da7d1d04f7f4bc3b69acf6a170b32c4cd7e4d24f42ff2efb684",
+      "size_bytes": 175484
+    },
+    "source_responses/LTCUSDT_1664236800000.json": {
+      "sha256": "90ded6b3215067d1eb69c51bd8723f5feaeec061f1bbef6256b75c1b686833a0",
+      "size_bytes": 173710
+    },
+    "source_responses/LTCUSDT_1750636800000.json": {
+      "sha256": "bf04fe9811e1bffcbd6ff061fce06bce971be744f84679b6c6204affb9b84f43",
+      "size_bytes": 33841
+    },
+    "source_responses/TRXUSDT_1577836800000.json": {
+      "sha256": "764e9bb12f118782ba5b5470d1c29a490cab1bb5921bbc72a7777a6fbe9b5ec6",
+      "size_bytes": 175866
+    },
+    "source_responses/TRXUSDT_1664236800000.json": {
+      "sha256": "77f8a06ee9692d168424bfc6568e335bdd1680d0f0ad15a09594b01d0c27be31",
+      "size_bytes": 174689
+    },
+    "source_responses/TRXUSDT_1750636800000.json": {
+      "sha256": "6a86cdf151334b7846a4e78b2aa1e6073b7bd474a0e2aa1ada749d4aaeb1f0fd",
+      "size_bytes": 33783
+    },
+    "source_responses/XLMUSDT_1577836800000.json": {
+      "sha256": "c7547229583c22ecaa8105211ec7952b1cf81c1c720b1ec91d3295a160b3e951",
+      "size_bytes": 172805
+    },
+    "source_responses/XLMUSDT_1664236800000.json": {
+      "sha256": "e5c79870a5c9e00ec81947117772818623821ce6b906731fdb19ab4ffbaa82eb",
+      "size_bytes": 171260
+    },
+    "source_responses/XLMUSDT_1750636800000.json": {
+      "sha256": "1e2fe38b9639f2f89ab4dc8be7df03055ec39fe2d9cdc14ca609656f7a7d804a",
+      "size_bytes": 33295
+    },
+    "source_responses/XRPUSDT_1577836800000.json": {
+      "sha256": "8031cfed097da5e97877bb579d7f15ec2ac24ca2a9a468e1b8b350ac04d9e7fc",
+      "size_bytes": 176026
+    },
+    "source_responses/XRPUSDT_1664236800000.json": {
+      "sha256": "4d99edcee21a4b140b56bc83371d22779557a657f1ae2750696d53ef352d4da8",
+      "size_bytes": 176419
+    },
+    "source_responses/XRPUSDT_1750636800000.json": {
+      "sha256": "2ca3600eb42c3f4ff89fe30bcdfd51eff28c18e771e2d69349ce8499f507ab97",
+      "size_bytes": 34078
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "market": "crypto",
+  "source_file": "crypto_4h_top10_2024.parquet",
+  "source_sha256": "807b6eabd6064644c940867506099edd3dd4b4f5fa23cf62d8112aacb13dd6cb",
+  "source_rows": 21960,
+  "source_instruments": 10,
+  "bar_interval": "4h",
+  "datetime_semantics": "source datetime is bar end",
+  "split_assignment": "bar_start = datetime - 4h; intervals are left-closed/right-open",
+  "columns": [
+    "datetime",
+    "instrument",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount",
+    "adjustflag"
+  ],
+  "splits": {
+    "train": {
+      "file": "train.parquet",
+      "bar_start_range": {
+        "start_inclusive": "2024-01-01T00:00:00",
+        "end_exclusive": "2024-09-01T00:00:00"
+      },
+      "rows": 14640,
+      "instruments": 10,
+      "rows_by_instrument": {
+        "APTUSDT": 1464,
+        "AVAXUSDT": 1464,
+        "BNBUSDT": 1464,
+        "BTCUSDT": 1464,
+        "DOGEUSDT": 1464,
+        "ETHUSDT": 1464,
+        "LTCUSDT": 1464,
+        "OPUSDT": 1464,
+        "SOLUSDT": 1464,
+        "XRPUSDT": 1464
+      },
+      "datetime_min": "2024-01-01T04:00:00",
+      "datetime_max": "2024-09-01T00:00:00",
+      "duplicate_keys": 0,
+      "null_values": 0
+    },
+    "valid": {
+      "file": "valid.parquet",
+      "bar_start_range": {
+        "start_inclusive": "2024-09-01T00:00:00",
+        "end_exclusive": "2024-11-01T00:00:00"
+      },
+      "rows": 3660,
+      "instruments": 10,
+      "rows_by_instrument": {
+        "APTUSDT": 366,
+        "AVAXUSDT": 366,
+        "BNBUSDT": 366,
+        "BTCUSDT": 366,
+        "DOGEUSDT": 366,
+        "ETHUSDT": 366,
+        "LTCUSDT": 366,
+        "OPUSDT": 366,
+        "SOLUSDT": 366,
+        "XRPUSDT": 366
+      },
+      "datetime_min": "2024-09-01T04:00:00",
+      "datetime_max": "2024-11-01T00:00:00",
+      "duplicate_keys": 0,
+      "null_values": 0
+    },
+    "test": {
+      "file": "test.parquet",
+      "bar_start_range": {
+        "start_inclusive": "2024-11-01T00:00:00",
+        "end_exclusive": "2025-01-01T00:00:00"
+      },
+      "rows": 3660,
+      "instruments": 10,
+      "rows_by_instrument": {
+        "APTUSDT": 366,
+        "AVAXUSDT": 366,
+        "BNBUSDT": 366,
+        "BTCUSDT": 366,
+        "DOGEUSDT": 366,
+        "ETHUSDT": 366,
+        "LTCUSDT": 366,
+        "OPUSDT": 366,
+        "SOLUSDT": 366,
+        "XRPUSDT": 366
+      },
+      "datetime_min": "2024-11-01T04:00:00",
+      "datetime_max": "2025-01-01T00:00:00",
+      "duplicate_keys": 0,
+      "null_values": 0
+    }
+  },
+  "leakage_note": "模型构造预测标签时，还需删除会跨越split边界的最后H个样本；标准化器只能在train上拟合。"
+}
