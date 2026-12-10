@@ -9,7 +9,9 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parent
+MODEL_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = MODEL_DIR.parents[1]
+SAMPLES_RELATIVE = "models/iTransformer/.cache/samples"
 DATASETS = {
     "cn_daily": ("daily", "cn"),
     "us_daily": ("daily", "us"),
@@ -25,8 +27,8 @@ MARKET_FOLDERS = {"cn": "A股", "us": "美股", "crypto": "加密货币"}
 
 
 def read_quotes(relative: str) -> pd.DataFrame:
-    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["files"]
-    raw = (ROOT / relative).read_bytes()
+    catalog = json.loads((MODEL_DIR / "catalog.json").read_text(encoding="utf-8"))["files"]
+    raw = (PROJECT_ROOT / "data" / relative).read_bytes()
     if sha256(raw).hexdigest() != catalog[relative]["sha256"]:
         raise ValueError(f"Quote file does not match the data catalog: {relative}")
     return pd.read_parquet(BytesIO(raw))

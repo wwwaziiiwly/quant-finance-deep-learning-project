@@ -3,16 +3,13 @@
 import hashlib
 import io
 import json
-import sys
 from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data"))
-from data import DATASETS, LOOKBACK, SPLITS, load_market
+from data import DATASETS, LOOKBACK, SAMPLES_RELATIVE, SPLITS, load_market
 
 TIMES = ["signal_time", "entry_time", "exit_time"]
 KEYS = ["instrument", "split", *TIMES, "horizon"]
@@ -32,8 +29,8 @@ class TeamData:
         if archive is not None:
             self.members = {item.filename for item in archive.infolist()
                             if not item.is_dir() and not item.filename.startswith("__MACOSX/")}
-        self.catalog = json.loads(self.read("data/catalog.json"))["files"]
-        self.data_logic_sha256 = sha256(self.read("data/data.py"))
+        self.catalog = json.loads(self.read("models/iTransformer/catalog.json"))["files"]
+        self.data_logic_sha256 = sha256(self.read("models/iTransformer/data.py"))
 
     def read(self, relative, required=True):
         if self.archive is None:
@@ -98,10 +95,12 @@ class AlignedMarket:
 
 
 def align_market(team, name):
-    sample_path = f"data/samples/{name}/samples.parquet"
+    sample_path = f"{SAMPLES_RELATIVE}/{name}/samples.parquet"
     reference, sample_hash = team.parquet(sample_path, required=False)
     if reference is None:
-        raise FileNotFoundError(f"{sample_path} is missing. Run python data/prepare_samples.py --datasets {name}.")
+        raise FileNotFoundError(
+            f"{sample_path} is missing. Run python models/iTransformer/prepare_samples.py --datasets {name}."
+        )
     if reference.duplicated(KEYS).any() or set(reference.horizon) != SUPPORTED_HORIZONS[name]:
         raise ValueError(f"{name}: unexpected or duplicate benchmark keys")
 

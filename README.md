@@ -1,6 +1,6 @@
 # 量化金融与深度学习期末项目
 
-仓库包含六个扩容日频与高频数据集、模型训练入口、历史模型结果和 Qlib 回测。扩容实验的预处理和运行命令见下方。
+按提供的 Word 目录方案整理的三模型、六数据集实验仓库。原始数据、模型权重、预测和指标来自本次提供的六个压缩包；整理过程未重新训练模型或改写实验结果。回测代码随后由 `回测.zip` 补充，已适配本仓库目录。
 
 ```text
 .
@@ -9,17 +9,15 @@
 ├── .gitignore
 ├── .gitattributes
 ├── data/
-│   ├── 日频/                  # 三个市场各一套 train、valid、test Parquet
-│   ├── 高频/                  # 三个市场各一套 train、valid、test Parquet
+│   ├── raw/                  # 四类附件数据及项目包内的原始数据
+│   ├── processed/            # 已有统一实验输入：daily/、intraday/
 │   ├── data.py               # 共享读取、标签和样本逻辑
-│   ├── prepare_samples.py     # 生成训练所需的共同样本清单
-│   ├── catalog.json          # 输入文件的 SHA-256
+│   ├── catalog.json          # 12 个实验输入文件的原始 SHA-256
 │   └── README.md
 ├── models/
 │   ├── Chronos/              # 代码、formal-results-gpu/、检查点、日志
 │   ├── TimesNet/             # 代码及 results/
-│   ├── iTransformer/         # 两个模型的训练入口及历史 iTransformer 结果
-│   └── LSTM/                 # LSTM 训练运行时生成
+│   └── iTransformer/         # 代码及 results/
 ├── backtest/
 │   ├── run_q5_backtest.py          # 固定五分组的便捷入口
 │   ├── run_qlib_group_backtest.py  # 正式 Qlib 五分组/十分组入口
@@ -48,36 +46,31 @@ cd quant-finance-deep-learning-project
 git lfs pull
 ```
 
-## 复现扩容版 iTransformer 与 LSTM
+## 依赖与入口
 
-从仓库根目录运行。数据随仓库提供，脚本从自身位置定位 `data/日频/` 和 `data/高频/`。这两组 CPU 实验使用 Python 3.11，依赖见 [模型 requirements.txt](models/iTransformer/requirements.txt)。
+`requirements.txt` 汇总三个模型附件中的依赖列表。Chronos 还需要其原 README 中说明的 `chronos` 源码模块与基础预训练权重；本次附件没有提供该源码或基础权重。已上传的检查点是实验微调后的冻结结果。
 
-```bash
-conda create -n quant-finance python=3.11 pip -y
-conda activate quant-finance
-python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r models/iTransformer/requirements.txt
-python -B -X utf8 data/prepare_samples.py
-python -B -X utf8 models/iTransformer/run.py --model itransformer
-python -B -X utf8 models/iTransformer/run.py --model lstm
-```
-
-模型读取相同的六份共同样本清单。默认输出写入 `models/iTransformer/reproduced/` 和 `models/LSTM/reproduced/`，每份目录包含 `all_metrics.csv`、预测 Parquet、接口 CSV、训练日志及最佳权重。预处理和训练均支持 `--datasets cn_hourly` 等子集选择。标的数、数据区间和时点约定见 [数据说明](data/README.md)。
-
-仓库中的扩容结果包含训练、验证、测试预测 Parquet、训练日志、最佳权重和指标。可用汇总表核对复现结果。 [iTransformer 指标](models/iTransformer/expanded-results/all_metrics.csv) · [LSTM 指标](models/LSTM/expanded-results/all_metrics.csv)
-
-## 其他模型入口
-
-TimesNet 与 Chronos 的入口使用同一数据加载模块。TimesNet 从仓库根目录运行：
+目录移动后，已调整共享数据路径和 iTransformer 的项目根目录解析。模型结构、样本定义、训练逻辑与已有预测没有改动。新结果建议写入独立目录，保留原实验输出：
 
 ```bash
-python -m pip install -r models/TimesNet/requirements.txt
-python models/TimesNet/run.py --output models/TimesNet/rerun --device cpu
+python -m pip install -r requirements.txt
+cd models/TimesNet
+python run.py --output rerun --device cpu
 ```
 
-Chronos 的训练还需要其 README 所列的 `chronos` 源码模块和基础预训练权重。历史结果位于 `models/Chronos/formal-results-gpu/`。
+在仓库根目录运行 iTransformer：
+
+```bash
+python models/iTransformer/run.py --project-root . --output models/iTransformer/rerun
+```
+
+Chronos 已有结果位于 `models/Chronos/formal-results-gpu/`。原模型 README 保留历史实验说明，涉及旧目录的命令需按本仓库目录执行。
 
 ## 文件整理与待补充内容
+
+六个压缩包均已解压归类，修复了部分 ZIP 内中文文件名编码。忽略 macOS 元数据与 Python 缓存。包内重复的原始数据保留在 `data/raw/项目原始数据/`，便于追溯；独立数据附件的下载脚本、来源响应、质量报告与元数据均保留。
+
+`data/上传文件清单.json` 记录附件到仓库的路径映射与原始 SHA-256。其中六个 Python 文件只做了目录适配，清单另列整理后的指纹。该清单用于追溯上传，不代表重新验证全部金融实验结论。
 
 已补充 `backtest/` 中的统一 Qlib 回测代码、配置说明和协作说明。使用已安装 pyqlib 0.9.7 的 Python 环境，按 [回测运行说明](backtest/QLIB回测运行说明.md) 分别运行五分组和十分组。脚本默认从自身位置定位仓库根目录，并读取 `models/` 下的三模型预测。
 

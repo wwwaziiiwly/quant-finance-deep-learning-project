@@ -261,14 +261,14 @@ def run_dataset(team, name, output, model_type):
     return market.audit, metrics.assign(dataset=name)
 
 
-def main():
+def main(default_model="itransformer"):
     parser = argparse.ArgumentParser(description=__doc__)
     model_dir = Path(__file__).resolve().parent
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--project-root", type=Path, default=model_dir.parents[1],
-                        help="Repository containing the split Parquets and generated data/samples manifests")
+                        help="Repository containing the split Parquets and generated model sample manifests")
     source.add_argument("--team-zip", type=Path, help="Archive of the prepared repository")
-    parser.add_argument("--model", choices=("itransformer", "lstm"), default="itransformer")
+    parser.add_argument("--model", choices=("itransformer", "lstm"), default=default_model)
     parser.add_argument("--output", type=Path,
                         help="Results directory for this run")
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=list(DATASETS))
