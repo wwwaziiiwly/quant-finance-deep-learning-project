@@ -1,5 +1,0 @@
-pandas>=2.1
-numpy>=1.26
-pyarrow>=14
-requests>=2.31
-baostock==0.9.4
