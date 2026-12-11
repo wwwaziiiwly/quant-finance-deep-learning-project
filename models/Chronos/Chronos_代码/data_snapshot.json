@@ -1,0 +1,216 @@
+{
+  "github_repository": "Liyx1004/quant-finance-deep-learning-project",
+  "revision": "700e27ab6fd7015b4ce86ef7b58f77f51f8d3ab2",
+  "datasets": {
+    "cn_daily": {
+      "train": {
+        "path": "日频/A股/train.parquet",
+        "bytes": 11248187,
+        "sha256": "39c4ee2886b5455a6065d879f4b72fb3fadf3816363641908abf9f247a23333e",
+        "rows": 189311,
+        "instruments": 200,
+        "bars": 970,
+        "sessions": 970,
+        "first_session": "2020-01-02",
+        "last_session": "2023-12-29"
+      },
+      "valid": {
+        "path": "日频/A股/valid.parquet",
+        "bytes": 2936885,
+        "sha256": "5b816ccfa65f00f6ed51bd15b02430e751ce06a155cf978040f9fd3da62a86ad",
+        "rows": 48390,
+        "instruments": 200,
+        "bars": 242,
+        "sessions": 242,
+        "first_session": "2024-01-02",
+        "last_session": "2024-12-31"
+      },
+      "test": {
+        "path": "日频/A股/test.parquet",
+        "bytes": 2868491,
+        "sha256": "3b5d7662c195c676dac12de6624c3d433f3ff4c8b124eb57a6b44f31ab3f9b6d",
+        "rows": 48288,
+        "instruments": 200,
+        "bars": 243,
+        "sessions": 243,
+        "first_session": "2025-01-02",
+        "last_session": "2025-12-31"
+      }
+    },
+    "us_daily": {
+      "train": {
+        "path": "日频/美股/train.parquet",
+        "bytes": 4506364,
+        "sha256": "746b18080314b26b4d5f6c607323c9dc2f7de06553dc0b42d27972259528bc9d",
+        "rows": 200928,
+        "instruments": 200,
+        "bars": 1006,
+        "sessions": 1006,
+        "first_session": "2020-01-02",
+        "last_session": "2023-12-29"
+      },
+      "valid": {
+        "path": "日频/美股/valid.parquet",
+        "bytes": 1373654,
+        "sha256": "6d60cc88ce797d4dfbdd49ed9f419fe3db9bd54e41091970ac3b0f32b3d33819",
+        "rows": 50400,
+        "instruments": 200,
+        "bars": 252,
+        "sessions": 252,
+        "first_session": "2024-01-02",
+        "last_session": "2024-12-31"
+      },
+      "test": {
+        "path": "日频/美股/test.parquet",
+        "bytes": 1385140,
+        "sha256": "0a7dbcb452075e0989b0a59b1463b6e513e4f24516cfecc0d9c04fd0112c0d70",
+        "rows": 50000,
+        "instruments": 200,
+        "bars": 250,
+        "sessions": 250,
+        "first_session": "2025-01-02",
+        "last_session": "2025-12-31"
+      }
+    },
+    "crypto_daily": {
+      "train": {
+        "path": "日频/加密货币/train.parquet",
+        "bytes": 11342770,
+        "sha256": "9103218d38a3065ddf9a329bd0141d65497cc32eb7eb362a8d12f91ab672e8db",
+        "rows": 184694,
+        "instruments": 200,
+        "bars": 1461,
+        "sessions": 1461,
+        "first_session": "2020-01-01",
+        "last_session": "2023-12-31"
+      },
+      "valid": {
+        "path": "日频/加密货币/valid.parquet",
+        "bytes": 4608011,
+        "sha256": "618e38611b67227eaacd70915f05a4cb7c2461aad50d150b86695f23fef74248",
+        "rows": 70814,
+        "instruments": 200,
+        "bars": 366,
+        "sessions": 366,
+        "first_session": "2024-01-01",
+        "last_session": "2024-12-31"
+      },
+      "test": {
+        "path": "日频/加密货币/test.parquet",
+        "bytes": 3861897,
+        "sha256": "1354403b00f8d83cacccc4687f66818f257f754a76aa9596de1200695ea3297a",
+        "rows": 62726,
+        "instruments": 182,
+        "bars": 365,
+        "sessions": 365,
+        "first_session": "2025-01-01",
+        "last_session": "2025-12-31"
+      }
+    },
+    "cn_hourly": {
+      "train": {
+        "path": "高频/A股/train.parquet",
+        "bytes": 4478213,
+        "sha256": "ed13b3044bafb95c7e79fe2fd631245de73d385aa65b8b81ddc417f300871dbb",
+        "rows": 96720,
+        "instruments": 100,
+        "bars": 968,
+        "sessions": 242,
+        "first_session": "2022-01-04",
+        "last_session": "2022-12-30"
+      },
+      "valid": {
+        "path": "高频/A股/valid.parquet",
+        "bytes": 2112900,
+        "sha256": "1edfd8fad0e4d8368bf506b8a24f0c3f36081fae51c6a9b4cba975ce9994a626",
+        "rows": 47200,
+        "instruments": 100,
+        "bars": 472,
+        "sessions": 118,
+        "first_session": "2023-01-03",
+        "last_session": "2023-06-30"
+      },
+      "test": {
+        "path": "高频/A股/test.parquet",
+        "bytes": 6174763,
+        "sha256": "aff265e6cb9fc31590ee6d1ed56fc1e5ee381d22aa88b16c50ac0921f3c615ea",
+        "rows": 146400,
+        "instruments": 100,
+        "bars": 1464,
+        "sessions": 366,
+        "first_session": "2023-07-03",
+        "last_session": "2024-12-31"
+      }
+    },
+    "us_hourly": {
+      "train": {
+        "path": "高频/美股/train.parquet",
+        "bytes": 5684906,
+        "sha256": "9a22c2c3a218fb2763c8d14a1fdcc48c6ceae2778a41e6178940e9fd3869c918",
+        "rows": 175400,
+        "instruments": 100,
+        "bars": 1754,
+        "sessions": 251,
+        "first_session": "2022-01-03",
+        "last_session": "2022-12-30"
+      },
+      "valid": {
+        "path": "高频/美股/valid.parquet",
+        "bytes": 3134477,
+        "sha256": "879fbd26fc914a3060fd7b193b354696da193333137da8e8932a7d22dfedf0d6",
+        "rows": 86800,
+        "instruments": 100,
+        "bars": 868,
+        "sessions": 124,
+        "first_session": "2023-01-03",
+        "last_session": "2023-06-30"
+      },
+      "test": {
+        "path": "高频/美股/test.parquet",
+        "bytes": 8233816,
+        "sha256": "34a4b84955f51949eec1be07020264e1f1a928fd6d1a38e11d0c33d6db1cc247",
+        "rows": 263100,
+        "instruments": 100,
+        "bars": 2631,
+        "sessions": 378,
+        "first_session": "2023-07-03",
+        "last_session": "2024-12-31"
+      }
+    },
+    "crypto_4h": {
+      "train": {
+        "path": "高频/加密货币/train.parquet",
+        "bytes": 6741074,
+        "sha256": "0cabfe17e2b200d1901e5a8252c0fcce52900ebe920fd2450beed27fdc590ffa",
+        "rows": 219000,
+        "instruments": 100,
+        "bars": 2190,
+        "sessions": 365,
+        "first_session": "2022-01-01",
+        "last_session": "2022-12-31"
+      },
+      "valid": {
+        "path": "高频/加密货币/valid.parquet",
+        "bytes": 3615096,
+        "sha256": "f17da8087dbdf6e1f720320368f885fdc32efb53bcacacea0465f287901076c3",
+        "rows": 108600,
+        "instruments": 100,
+        "bars": 1086,
+        "sessions": 181,
+        "first_session": "2023-01-01",
+        "last_session": "2023-06-30"
+      },
+      "test": {
+        "path": "高频/加密货币/test.parquet",
+        "bytes": 9727759,
+        "sha256": "a735d7fa8d344de8be3b3220bba2e51452baff68e422387e824c4f576eb7fcf4",
+        "rows": 330000,
+        "instruments": 100,
+        "bars": 3300,
+        "sessions": 550,
+        "first_session": "2023-07-01",
+        "last_session": "2024-12-31"
+      }
+    }
+  }
+}
