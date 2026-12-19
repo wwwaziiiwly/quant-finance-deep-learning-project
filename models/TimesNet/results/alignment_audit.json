@@ -1,0 +1,38 @@
+[
+  {
+    "dataset": "cn_daily",
+    "aligned": null,
+    "sample_rows": 800763,
+    "note": "No reference supplied; all models must still use the shared data.py."
+  },
+  {
+    "dataset": "us_daily",
+    "aligned": null,
+    "sample_rows": 859584,
+    "note": "No reference supplied; all models must still use the shared data.py."
+  },
+  {
+    "dataset": "crypto_daily",
+    "aligned": null,
+    "sample_rows": 908763,
+    "note": "No reference supplied; all models must still use the shared data.py."
+  },
+  {
+    "dataset": "cn_hourly",
+    "aligned": null,
+    "sample_rows": 634697,
+    "note": "No reference supplied; all models must still use the shared data.py."
+  },
+  {
+    "dataset": "us_hourly",
+    "aligned": null,
+    "sample_rows": 1108900,
+    "note": "No reference supplied; all models must still use the shared data.py."
+  },
+  {
+    "dataset": "crypto_4h",
+    "aligned": null,
+    "sample_rows": 1407700,
+    "note": "No reference supplied; all models must still use the shared data.py."
+  }
+]
