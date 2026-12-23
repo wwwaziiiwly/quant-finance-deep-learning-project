@@ -1,0 +1,10 @@
+{
+  "source_input_commit": "cf59472ef964c37cd6e6c6d3f944b3a3d9f2fd98",
+  "included_in_this_commit": true,
+  "code": "backtest/expanded_q5",
+  "results": "backtest/outputs/五分组_扩容_20261223",
+  "report": "report/回测结果分析/五分组_扩容_20261223",
+  "raw_daily_archive": "data/raw/日频扩容_20261209/日频扩容_三市场各200标的_2020-2025.zip",
+  "unchanged_inputs": 49,
+  "previous_run_metadata_preserved": true
+}

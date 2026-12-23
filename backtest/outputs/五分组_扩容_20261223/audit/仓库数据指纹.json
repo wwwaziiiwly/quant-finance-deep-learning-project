@@ -1,0 +1,76 @@
+{
+  "files": {
+    "日频/A股/test.parquet": {
+      "bytes": 2868491,
+      "sha256": "3b5d7662c195c676dac12de6624c3d433f3ff4c8b124eb57a6b44f31ab3f9b6d"
+    },
+    "日频/A股/train.parquet": {
+      "bytes": 11248187,
+      "sha256": "39c4ee2886b5455a6065d879f4b72fb3fadf3816363641908abf9f247a23333e"
+    },
+    "日频/A股/valid.parquet": {
+      "bytes": 2936885,
+      "sha256": "5b816ccfa65f00f6ed51bd15b02430e751ce06a155cf978040f9fd3da62a86ad"
+    },
+    "日频/加密货币/test.parquet": {
+      "bytes": 3861897,
+      "sha256": "1354403b00f8d83cacccc4687f66818f257f754a76aa9596de1200695ea3297a"
+    },
+    "日频/加密货币/train.parquet": {
+      "bytes": 11342770,
+      "sha256": "9103218d38a3065ddf9a329bd0141d65497cc32eb7eb362a8d12f91ab672e8db"
+    },
+    "日频/加密货币/valid.parquet": {
+      "bytes": 4608011,
+      "sha256": "618e38611b67227eaacd70915f05a4cb7c2461aad50d150b86695f23fef74248"
+    },
+    "日频/美股/test.parquet": {
+      "bytes": 1385140,
+      "sha256": "0a7dbcb452075e0989b0a59b1463b6e513e4f24516cfecc0d9c04fd0112c0d70"
+    },
+    "日频/美股/train.parquet": {
+      "bytes": 4506364,
+      "sha256": "746b18080314b26b4d5f6c607323c9dc2f7de06553dc0b42d27972259528bc9d"
+    },
+    "日频/美股/valid.parquet": {
+      "bytes": 1373654,
+      "sha256": "6d60cc88ce797d4dfbdd49ed9f419fe3db9bd54e41091970ac3b0f32b3d33819"
+    },
+    "高频/A股/test.parquet": {
+      "bytes": 6174763,
+      "sha256": "aff265e6cb9fc31590ee6d1ed56fc1e5ee381d22aa88b16c50ac0921f3c615ea"
+    },
+    "高频/A股/train.parquet": {
+      "bytes": 4478213,
+      "sha256": "ed13b3044bafb95c7e79fe2fd631245de73d385aa65b8b81ddc417f300871dbb"
+    },
+    "高频/A股/valid.parquet": {
+      "bytes": 2112900,
+      "sha256": "1edfd8fad0e4d8368bf506b8a24f0c3f36081fae51c6a9b4cba975ce9994a626"
+    },
+    "高频/加密货币/test.parquet": {
+      "bytes": 9727759,
+      "sha256": "a735d7fa8d344de8be3b3220bba2e51452baff68e422387e824c4f576eb7fcf4"
+    },
+    "高频/加密货币/train.parquet": {
+      "bytes": 6741074,
+      "sha256": "0cabfe17e2b200d1901e5a8252c0fcce52900ebe920fd2450beed27fdc590ffa"
+    },
+    "高频/加密货币/valid.parquet": {
+      "bytes": 3615096,
+      "sha256": "f17da8087dbdf6e1f720320368f885fdc32efb53bcacacea0465f287901076c3"
+    },
+    "高频/美股/test.parquet": {
+      "bytes": 8233816,
+      "sha256": "34a4b84955f51949eec1be07020264e1f1a928fd6d1a38e11d0c33d6db1cc247"
+    },
+    "高频/美股/train.parquet": {
+      "bytes": 5684906,
+      "sha256": "9a22c2c3a218fb2763c8d14a1fdcc48c6ceae2778a41e6178940e9fd3869c918"
+    },
+    "高频/美股/valid.parquet": {
+      "bytes": 3134477,
+      "sha256": "879fbd26fc914a3060fd7b193b354696da193333137da8e8932a7d22dfedf0d6"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿dataset,raw_Chronos_ZS_rows,raw_Chronos_FT_rows,raw_TimesNet_rows,raw_iTransformer_rows,raw_LSTM_rows,common_rows,signal_times,instruments,min_cross_section,max_cross_section,overlapping_holds,gaps_between_holds
+cn_daily,47330,47330,47330,47330,47330,47330,241,200,193,200,0,0
+us_daily,49600,49600,49600,49600,49600,49600,248,200,200,200,0,0
+crypto_daily,62234,62234,62234,62234,62234,62234,362,182,164,182,0,0
+cn_hourly,36400,36400,36400,36400,36400,36400,364,100,100,100,0,0
+us_hourly,37600,37600,37600,37600,37600,37600,376,100,100,100,0,0
+crypto_4h,54800,54800,54800,54800,54800,54800,548,100,100,100,0,0

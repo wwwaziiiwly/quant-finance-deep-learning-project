@@ -1,0 +1,46 @@
+{
+  "market": "cn",
+  "rows": 285989,
+  "instruments": 200,
+  "date_min": "2020-01-02",
+  "date_max": "2025-12-31",
+  "duplicate_keys": 0,
+  "unresolved_bad_traded_rows_quarantined": 0,
+  "tradable_rows": 285404,
+  "source_range_reconciled_rows": 0,
+  "nontradable_rows": 585,
+  "missing_data_filled": false,
+  "source_row_counts": {
+    "BaoStock": 217309,
+    "Tencent Finance": 67225,
+    "BaoStock(raw);Yahoo(adjustment_factor)": 1455
+  },
+  "unavailable_adjusted_open_rows": 0,
+  "nonpositive_adjusted_open_rows": 0,
+  "expected_calendar_sessions": 1455,
+  "potential_group_sizes_2025": {
+    "Q5_100": {
+      "test_signal_sessions": 241,
+      "potential_trade_assets_min": 95,
+      "potential_trade_assets_max": 100,
+      "conservative_group_size_min": 19,
+      "conservative_group_size_max": 20,
+      "highest_group_size_min": 19,
+      "highest_group_size_max": 20,
+      "sessions_group_size_below15": 0,
+      "sessions_group_size_above20": 0
+    },
+    "Q10_200": {
+      "test_signal_sessions": 241,
+      "potential_trade_assets_min": 193,
+      "potential_trade_assets_max": 200,
+      "conservative_group_size_min": 19,
+      "conservative_group_size_max": 20,
+      "highest_group_size_min": 20,
+      "highest_group_size_max": 20,
+      "sessions_group_size_below15": 0,
+      "sessions_group_size_above20": 0
+    }
+  },
+  "potential_size_note": "行情和64步窗口可用性，不等于尚未重算的三个模型预测交集；该审计不参与选股或历史名单筛选。"
+}

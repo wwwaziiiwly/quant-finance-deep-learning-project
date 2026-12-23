@@ -1,1 +1,4 @@
 models/Chronos/formal-results-gpu/*/checkpoint/model.safetensors filter=lfs diff=lfs merge=lfs -text
+
+report/回测结果分析/五分组_扩容_20261223/*.zip filter=lfs diff=lfs merge=lfs -text
+data/raw/日频扩容_20261209/*.zip filter=lfs diff=lfs merge=lfs -text
