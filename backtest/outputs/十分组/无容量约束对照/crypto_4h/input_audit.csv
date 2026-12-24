@@ -1,0 +1,2 @@
+dataset,raw_TimesNet_rows,raw_iTransformer_rows,raw_LSTM_rows,raw_Chronos-ZS_rows,raw_Chronos-FT_rows,common_rows,signal_times,instruments,min_cross_section,max_cross_section,overlapping_holds,gaps_between_holds
+crypto_4h,54800,54800,54800,54800,54800,54800,548,100,100,100,0,0
