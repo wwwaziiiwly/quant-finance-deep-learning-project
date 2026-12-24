@@ -1,0 +1,81 @@
+{
+  "markets": [
+    "cn_daily",
+    "us_daily",
+    "crypto_daily",
+    "cn_hourly",
+    "us_hourly",
+    "crypto_4h"
+  ],
+  "models": [
+    "TimesNet",
+    "iTransformer",
+    "LSTM",
+    "Chronos-ZS",
+    "Chronos-FT"
+  ],
+  "source_q5": "/Users/wwwazi/Desktop/ /研一/量化金融与深度学习/量化金融与深度学习期末项目/回测/outputs/五分组",
+  "source_q10": "/Users/wwwazi/Desktop/ /研一/量化金融与深度学习/量化金融与深度学习期末项目/回测/outputs/十分组",
+  "dataset_identity": [
+    {
+      "dataset": "cn_daily",
+      "q5_accounts": 38,
+      "q5_reference_accounts": 18,
+      "q10_accounts": 63,
+      "q10_reference_accounts": 18,
+      "common_test_panel.parquet_sha256": "3eb67bc01128e47e72c6371b047d3665303ebc9e2db92337fffc223307e89ed9",
+      "audit_input_fingerprints.csv_sha256": "04cefa0b58dfd3f6264844396c5e3ad3db3223cf1da36bd03de2d091afbd8036"
+    },
+    {
+      "dataset": "us_daily",
+      "q5_accounts": 38,
+      "q5_reference_accounts": 18,
+      "q10_accounts": 63,
+      "q10_reference_accounts": 18,
+      "common_test_panel.parquet_sha256": "5d04ab4575fc72374b2e37b5029adfe59aa882e0e1b3e160e92cb0d3a8bbb8b8",
+      "audit_input_fingerprints.csv_sha256": "6e8613a811bd1cddd0d46353015c650056a0d5c54e9e7e1a21cfda2e6121d577"
+    },
+    {
+      "dataset": "crypto_daily",
+      "q5_accounts": 38,
+      "q5_reference_accounts": 18,
+      "q10_accounts": 63,
+      "q10_reference_accounts": 18,
+      "common_test_panel.parquet_sha256": "beb507b2c996106119e0697c67a80ef6c9d3662897f6d39a8f3b0281f9c7a70f",
+      "audit_input_fingerprints.csv_sha256": "a8c395abcb3c6699448644f00b8583fed75afae9bd223231c23907d538a4f5b4"
+    },
+    {
+      "dataset": "cn_hourly",
+      "q5_accounts": 38,
+      "q5_reference_accounts": 18,
+      "q10_accounts": 63,
+      "q10_reference_accounts": 18,
+      "common_test_panel.parquet_sha256": "7412ec4d1285c1856d83289ad582b0d73555bc893eed93df102aac781ac175ec",
+      "audit_input_fingerprints.csv_sha256": "e4fff79e6a0db03dc6a8a392717773bc44e074e887dc979d0fbd2c113e4a4252"
+    },
+    {
+      "dataset": "us_hourly",
+      "q5_accounts": 38,
+      "q5_reference_accounts": 18,
+      "q10_accounts": 63,
+      "q10_reference_accounts": 18,
+      "common_test_panel.parquet_sha256": "6c3babd55597c0d6b74af850adfd7ccc3f9d5ee7407c502b1721460bbfea9681",
+      "audit_input_fingerprints.csv_sha256": "38317a7fe4264db6c78db7add93d67fbb7875b42dd7fcbf898269a46a3e8f2df"
+    },
+    {
+      "dataset": "crypto_4h",
+      "q5_accounts": 38,
+      "q5_reference_accounts": 18,
+      "q10_accounts": 63,
+      "q10_reference_accounts": 18,
+      "common_test_panel.parquet_sha256": "706f4124d01ea9d71ff99e85b93fa413e107215477e94ed089246302e2817d7a",
+      "audit_input_fingerprints.csv_sha256": "8ac7ab2222ac9ef575cbd7d1bacd0e0e42d3f64e8379afe29721bc162afe8777"
+    }
+  ],
+  "benchmark_max_nav_difference": 1.5543122344752192e-15,
+  "benchmark_max_return_difference": 1.6431300764452317e-14,
+  "pairs": 30,
+  "q10_higher_return_pairs": 13,
+  "q10_higher_sharpe_pairs": 9,
+  "q10_smaller_drawdown_pairs": 11
+}
