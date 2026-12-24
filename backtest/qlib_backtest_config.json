@@ -1,0 +1,111 @@
+{
+  "framework": "pyqlib 0.9.7",
+  "engine": {
+    "executor": "qlib.backtest.executor.SimulatorExecutor",
+    "deal_price": "open",
+    "frequency": "day",
+    "initial_account": 10000000,
+    "risk_degree": 0.98,
+    "price_impact_cost": 0.0,
+    "volume_constraint": "Q5 and Q10 all rank groups and EW: 10% prior-known and execution-bar volume; top-group no-capacity comparison separately",
+    "limit_threshold": null,
+    "note": "高频 trade 标签按交易日开盘到下一日开盘，因此在 Qlib 的日历执行；价格和标签通过源数据重建并核对。"
+  },
+  "models": {
+    "TimesNet": {
+      "root": "TimesNet/results",
+      "filename": "predictions_test.parquet"
+    },
+    "iTransformer": {
+      "root": "iTransformer/iTransformer_训练结果",
+      "filename": "predictions_test.parquet"
+    },
+    "LSTM": {
+      "root": "LSTM/LSTM_训练结果",
+      "filename": "predictions_test.parquet"
+    },
+    "Chronos-ZS": {
+      "root": "Chronos/Chronos_拟合结果/Chronos_test_predictions",
+      "filename": "predictions_ZS_test.parquet"
+    },
+    "Chronos-FT": {
+      "root": "Chronos/Chronos_拟合结果/Chronos_test_predictions",
+      "filename": "predictions_FT_test.parquet"
+    }
+  },
+  "datasets": [
+    "cn_daily",
+    "us_daily",
+    "crypto_daily",
+    "cn_hourly",
+    "us_hourly",
+    "crypto_4h"
+  ],
+  "sample": {
+    "split": "test",
+    "horizon": "trade",
+    "common_sample": "五组预测测试集 trade 键交集；保留未来标签缺失的信号；每时点至少100标的"
+  },
+  "portfolio": {
+    "score_order": "ascending per signal date with deterministic instrument tie-break; highest Q5/Q10 has highest scores",
+    "weighting": "Each target group equal-weight; Qlib ScheduledEqualWeightStrategy, 98% risk exposure",
+    "benchmark": "同一日期共同样本内全体标的等权实际收益",
+    "terminal_liquidation": true
+  },
+  "execution_by_dataset": {
+    "cn_daily": {
+      "market": "A股",
+      "currency": "CNY",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 5.0,
+      "trade_unit": 100,
+      "limit_threshold": null
+    },
+    "cn_hourly": {
+      "market": "A股",
+      "currency": "CNY",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 5.0,
+      "trade_unit": 100,
+      "limit_threshold": null
+    },
+    "us_daily": {
+      "market": "美股",
+      "currency": "USD",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 5.0,
+      "min_cost": 0.0,
+      "trade_unit": 1,
+      "limit_threshold": null
+    },
+    "us_hourly": {
+      "market": "美股",
+      "currency": "USD",
+      "open_cost_bps": 5.0,
+      "close_cost_bps": 5.0,
+      "min_cost": 0.0,
+      "trade_unit": 1,
+      "limit_threshold": null
+    },
+    "crypto_daily": {
+      "market": "Binance现货",
+      "currency": "USDT",
+      "open_cost_bps": 10.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 0.0,
+      "trade_unit": null,
+      "limit_threshold": null
+    },
+    "crypto_4h": {
+      "market": "Binance现货",
+      "currency": "USDT",
+      "open_cost_bps": 10.0,
+      "close_cost_bps": 10.0,
+      "min_cost": 0.0,
+      "trade_unit": null,
+      "limit_threshold": null
+    }
+  }
+}
