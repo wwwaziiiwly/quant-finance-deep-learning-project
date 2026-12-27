@@ -30,10 +30,10 @@
 
 ## 2. 准备项目文件
 
-解压项目压缩包，打开终端并进入包含 `run.py`、`requirements.txt` 和 `data_snapshot.json` 的目录。下列命令均在该目录执行。
+下列命令从GitHub仓库根目录执行。代码位于 `models/Chronos/Chronos_代码/`，数据已在仓库 `data/`；新结果写入 `runs/models/chronos/`。读取已提交预测进行回测时，不需要重新训练或准备基础权重。
 
-- **行情数据。** 将指定版本的 `data/` 放在项目目录下，保持原有层级。日频数据位于 `data/日频/`，高频数据位于 `data/高频/`。每个频率目录下有 `A股`、`美股` 和 `加密货币` 三个子目录，各含三个分段文件。
-- **模型权重。** 将随项目提供的 Chronos-T5-Small 原始权重解压到 `weights/chronos-t5-small/`。该目录应直接包含 `config.json`、`generation_config.json` 和 `model.safetensors`。权重已经存放在其他位置时，可在运行命令中修改 `--weights` 路径。
+- **行情数据。** 使用仓库已提供的 `data/`，保持原有层级。日频数据位于 `data/日频/`，高频数据位于 `data/高频/`。每个频率目录下有 `A股`、`美股` 和 `加密货币` 三个子目录，各含三个分段文件。
+- **模型权重。** 另行准备原实验所用的 Chronos-T5-Small 原始权重，放到 `weights/chronos-t5-small/`。该目录应直接包含 `config.json`、`generation_config.json` 和 `model.safetensors`。权重已经存放在其他位置时，可在运行命令中修改 `--weights` 路径。
 
 ## 3. 安装依赖
 
@@ -43,7 +43,7 @@
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0"
-python -m pip install -r requirements.txt "chronos-forecasting==1.5.3"
+python -m pip install -r models/Chronos/Chronos_代码/requirements.txt "chronos-forecasting==1.5.3"
 python -c "import chronos, torch, transformers, pandas, pyarrow; print('Dependencies OK')"
 ```
 
@@ -52,30 +52,30 @@ python -c "import chronos, torch, transformers, pandas, pyarrow; print('Dependen
 如果行情数据已放在 `./data`，直接执行：
 
 ```bash
-python -u run.py --data "./data" --output "./results_latest_data" --prepare-only
-python status.py --results "./results_latest_data"
+python -u models/Chronos/Chronos_代码/run.py --data "./data" --output "runs/models/chronos" --prepare-only
+python models/Chronos/Chronos_代码/status.py --results "runs/models/chronos"
 ```
 
-如果项目提供了 `fetch_data.sh` 且当前有 Bash 和 Git，也可运行 `bash fetch_data.sh ./market_repo_latest_data` 获取指定版本。此时将所有 `--data` 参数改为 `./market_repo_latest_data/data`。
+仓库已经包含正式切分行情，无需运行原压缩包中的下载脚本。
 
 `--prepare-only` 读取六套数据，生成样本清单和分段审计。预检完成后，状态页的六套数据应均显示 `prep=ready`。每种模型设置对应 **5,720,407 条预测目标**，包括短期、较长期和 `trade` 目标。同一标的和时点可以对应多个目标。有效指标只统计具有可观测真实收益的条目。若出现 SHA-256 不匹配，请核对数据版本和分段文件。
 
 ## 5. 运行预测并生成报告
 
 ```bash
-python -u run.py --data "./data" --weights "./weights/chronos-t5-small" --output "./results_latest_data" --device cpu
-python report.py --results "./results_latest_data"
+python -u models/Chronos/Chronos_代码/run.py --data "./data" --weights "./weights/chronos-t5-small" --output "runs/models/chronos" --device cpu
+python models/Chronos/Chronos_代码/report.py --results "runs/models/chronos"
 ```
 
 第一条命令逐套完成两轮 FT、冻结检查点后的预测及使用原始权重的 ZS 预测。第一条命令完成后，再执行第二条生成汇总报告。
 
-可另开终端进入项目目录，使用 `python status.py --results "./results_latest_data"` 查看准备状态、已保存的 FT 轮次以及已完成的预测分段。运行日志中的 `epoch` 对应微调和验证选模，`FT test/valid/train` 和 `ZS test/valid/train` 对应分段预测。
+可另开终端进入项目目录，使用 `python models/Chronos/Chronos_代码/status.py --results "runs/models/chronos"` 查看准备状态、已保存的 FT 轮次以及已完成的预测分段。运行日志中的 `epoch` 对应微调和验证选模，`FT test/valid/train` 和 `ZS test/valid/train` 对应分段预测。
 
 如果运行中断，使用相同的环境、数据、权重和输出目录重新执行预测命令。程序会复用已保存的 FT 检查点和完整预测分段。尚未保存 FT 检查点的数据集会重跑微调，尚未写完的预测分段会从该分段开头重算。
 
 ## 6. 查看输出文件
 
-打开 `results_latest_data/run_complete.json` 确认报告生成完成。六套数据全部运行时，应显示 `datasets_complete = 6`、`prediction_files = 36`、`prediction_rows = 11440814`、`cross_split_targets = 0`。
+打开 `runs/models/chronos/run_complete.json` 确认报告生成完成。六套数据全部运行时，应显示 `datasets_complete = 6`、`prediction_files = 36`、`prediction_rows = 11440814`、`cross_split_targets = 0`。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -88,14 +88,14 @@ python report.py --results "./results_latest_data"
 | `<dataset>/trade_inputs_{FT,ZS}_test.parquet`、`<dataset>/test_quotes.parquet` | 用于对齐交易样本和核对开盘价。 |
 | `<dataset>/nav_{FT,ZS}.csv`、`backtest_preview_metrics.csv` | 查看 Chronos 单模型开盘价模拟的净值和汇总指标。 |
 
-若训练和预测已完成，可再次执行 `python report.py --results "./results_latest_data"` 重建汇总报告。
+若训练和预测已完成，可再次执行 `python models/Chronos/Chronos_代码/report.py --results "runs/models/chronos"` 重建汇总报告。
 
 ## 7. 对齐团队回测样本
 
 两位队友各用相同的 18 个行情文件和同一份样本清单生成测试预测。`team_panel.py` 按数据集、标的、信号、入场和退出键生成共同交易面板，并核对入场和退出开盘价。以下为 FT 的示例，请将目录和文件名替换成实际预测文件的位置。
 
 ```bash
-python team_panel.py --chronos "./results_latest_data" --output "./common_Qlib_FT" --mode FT --peer "模型一" "./peer1_results" "predictions_test.parquet" --peer "模型二" "./peer2_results" "predictions_test.parquet"
+python models/Chronos/Chronos_代码/team_panel.py --chronos "runs/models/chronos" --output "./common_Qlib_FT" --mode FT --peer "模型一" "./peer1_results" "predictions_test.parquet" --peer "模型二" "./peer2_results" "predictions_test.parquet"
 ```
 
 生成面板后，沿用团队约定的 Q5/Q10、成交成本和容量设置。

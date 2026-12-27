@@ -1,0 +1,105 @@
+{
+  "base_commit": "c3e61c28dc7f2a479d4680ca4114e61b2461e62a",
+  "repository_check": {
+    "frozen_inputs": 49,
+    "python_files": 30,
+    "saved_accounts": 822,
+    "matched_panels": 6,
+    "requirements_files": 2,
+    "status": "passed"
+  },
+  "preflight": {
+    "q5": {
+      "datasets": 6,
+      "passed": true
+    },
+    "q10": {
+      "datasets": 6,
+      "passed": true
+    }
+  },
+  "reports_rebuilt": [
+    "Q5",
+    "Q10",
+    "Q5/Q10"
+  ],
+  "unchanged_report_tables": 35,
+  "replayed_accounts": [
+    {
+      "dataset": "cn_daily",
+      "model": "Chronos-FT",
+      "group": 5,
+      "metrics_equal": true,
+      "trades_equal": true,
+      "period_returns_equal": true
+    },
+    {
+      "dataset": "cn_daily",
+      "model": "Chronos-FT",
+      "group": 10,
+      "metrics_equal": true,
+      "trades_equal": true,
+      "period_returns_equal": true
+    },
+    {
+      "dataset": "crypto_4h",
+      "model": "TimesNet",
+      "group": 5,
+      "metrics_equal": true,
+      "trades_equal": true,
+      "period_returns_equal": true
+    },
+    {
+      "dataset": "crypto_4h",
+      "model": "TimesNet",
+      "group": 10,
+      "metrics_equal": true,
+      "trades_equal": true,
+      "period_returns_equal": true
+    }
+  ],
+  "model_source_files_unchanged": 15,
+  "model_report_cleanup": "Removed one unused numpy import; no model algorithm changes.",
+  "cli_checks": [
+    {
+      "script": "run_q5_backtest.py",
+      "from_other_directory": true,
+      "help": true
+    },
+    {
+      "script": "run_q10_backtest.py",
+      "from_other_directory": true,
+      "help": true
+    },
+    {
+      "script": "run_group_complete.py",
+      "from_other_directory": true,
+      "help": true
+    },
+    {
+      "script": "analyze_group_results.py",
+      "from_other_directory": true,
+      "help": true
+    },
+    {
+      "script": "analyze_q5_q10_comparison.py",
+      "from_other_directory": true,
+      "help": true
+    },
+    {
+      "script": "run_q5_backtest.py",
+      "from_other_directory": true,
+      "inputs_checked": 49
+    },
+    {
+      "script": "run_q10_backtest.py",
+      "from_other_directory": true,
+      "inputs_checked": 49
+    },
+    {
+      "wrong_group_rejected": true
+    }
+  ],
+  "full_retraining_performed": false,
+  "full_backtest_rerun_performed": false
+}

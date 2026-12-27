@@ -13,4 +13,4 @@ data/
 
 `models/iTransformer/catalog.json`验证18份数据；`backtest/expanded_q5/frozen_inputs.json`进一步验证30份Test预测和价格读取模块。新回测已核对同一共同样本，不改写上游数据或预测。
 
-[原始日频来源包](raw/日频扩容_20261209/)；[新版五分组指标及核验](../backtest/outputs/五分组_扩容_20261223/)。旧版小样本说明留存于`README_历史20261206.md`，`raw/`其他目录和`processed/`历史实验不作为本版输入。
+[原始日频来源包](raw/日频扩容_20261209/)；[新版五分组指标及核验](../backtest/outputs/五分组/)。旧版小样本说明留存于`README_历史20261206.md`，`raw/`其他目录和`processed/`历史实验不作为本版输入。

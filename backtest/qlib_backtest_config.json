@@ -13,23 +13,23 @@
   },
   "models": {
     "TimesNet": {
-      "root": "TimesNet/results",
+      "root": "models/TimesNet/results",
       "filename": "predictions_test.parquet"
     },
     "iTransformer": {
-      "root": "iTransformer/iTransformer_训练结果",
+      "root": "models/iTransformer/expanded-results",
       "filename": "predictions_test.parquet"
     },
     "LSTM": {
-      "root": "LSTM/LSTM_训练结果",
+      "root": "models/LSTM/expanded-results",
       "filename": "predictions_test.parquet"
     },
     "Chronos-ZS": {
-      "root": "Chronos/Chronos_拟合结果/Chronos_test_predictions",
+      "root": "models/Chronos/Chronos_test_predictions",
       "filename": "predictions_ZS_test.parquet"
     },
     "Chronos-FT": {
-      "root": "Chronos/Chronos_拟合结果/Chronos_test_predictions",
+      "root": "models/Chronos/Chronos_test_predictions",
       "filename": "predictions_FT_test.parquet"
     }
   },
@@ -50,7 +50,7 @@
     "score_order": "ascending per signal date with deterministic instrument tie-break; highest Q5/Q10 has highest scores",
     "weighting": "Each target group equal-weight; Qlib ScheduledEqualWeightStrategy, 98% risk exposure",
     "benchmark": "同一日期共同样本内全体标的等权实际收益",
-    "terminal_liquidation": true
+    "terminal_liquidation": "Attempt liquidation under the same execution limits; preserve and report residual positions."
   },
   "execution_by_dataset": {
     "cn_daily": {
@@ -107,5 +107,6 @@
       "trade_unit": null,
       "limit_threshold": null
     }
-  }
+  },
+  "data_loader": "models/Chronos/Chronos_代码/data.py"
 }
