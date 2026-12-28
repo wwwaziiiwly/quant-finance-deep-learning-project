@@ -52,7 +52,7 @@ python backtest/analyze_q5_q10_comparison.py --output runs/comparison_report
 
 ## 数据、模型与环境
 
-- 正式行情位于 [`data/日频/`](data/日频/) 与 [`data/高频/`](data/高频/)；六套数据共18份 Train/Valid/Test Parquet，获取与口径见下文。
+- [数据说明](data/README.md)：六套正式行情的目录、时间划分、字段及来源。
 - [预测接口](docs/预测接口.md)：五种预测的正式路径、字段与输入版本。
 - [环境说明](docs/环境说明.md)：回测环境与各模型训练环境的依赖清单。模型训练使用独立环境，避免不同 NumPy／PyTorch 版本相互覆盖。
 - 模型运行说明：[Chronos](models/Chronos/Chronos_代码/README.md)、[TimesNet](models/TimesNet/model/README.md)、[iTransformer](models/iTransformer/README.md)、[LSTM](models/LSTM/README.md)。
@@ -60,24 +60,7 @@ python backtest/analyze_q5_q10_comparison.py --output runs/comparison_report
 
 ## 数据获取、切分与来源
 
-克隆仓库即可取得用于训练、预测和回测的18份正式 Parquet；无需另行下载数据商原始响应。每个市场目录只有 `train.parquet`、`valid.parquet`、`test.parquet`。这三个文件名确定数据切分；模型及回测使用仓库内的这些文件，不重新划分。
-
-| 数据集 | Train | Valid | Test | 标的数（Train / Valid / Test） |
-| --- | --- | --- | --- | ---: |
-| A股日频 | 2020–2023 | 2024 | 2025 | 200 / 200 / 200 |
-| 美股日频 | 2020–2023 | 2024 | 2025 | 200 / 200 / 200 |
-| 加密货币日频 | 2020–2023 | 2024 | 2025 | 200 / 200 / 182 |
-| A股60分钟 | 2022 | 2023年1–6月 | 2023年7月–2024年12月 | 100 / 100 / 100 |
-| 美股60分钟 | 2022 | 2023年1–6月 | 2023年7月–2024年12月 | 100 / 100 / 100 |
-| 加密货币4小时 | 2022 | 2023年1–6月 | 2023年7月–2024年12月 | 100 / 100 / 100 |
-
-日频文件记录 `instrument`、`session_date`、UTC 开收盘时点及量价字段；高频文件记录 `datetime`、`instrument`、OHLC、`volume`、`amount` 等字段。日频 A 股建模价格使用 `adj_open`，其他数据集使用 `open`；具体样本和交易标签由模型读取模块定义。高频是输入 K 线间隔，回测按非重叠的日级交易持有期执行。
-
-数据来源与处理口径：A股日频主要来自 BaoStock，部分缺失行情由腾讯财经补充；美股日频使用 Nasdaq 发布的行情，部分异常值经过独立来源核验；加密货币为 Binance USDT 现货。高频数据的采集来源分别为 BaoStock、Alpaca 历史行情与 Binance 行情。原始响应、下载脚本和采集过程材料不包含在当前精简目录中，因此仅凭本仓库不能从数据商逐字节重建原始行情。不同来源的复权口径、美股拆股和分红处理、币种及历史成分股可得性偏差，均是解释模型与回测结果时的限制；不要将已提交行情表述为无偏的历史可交易全集。
-
-18份正式数据的 SHA-256 记录在 [冻结输入清单](backtest/frozen_inputs.json)；从仓库根目录运行 `python scripts/check_repository.py` 可连同预测和回测产物一起校验。本次整理只移除非正式输入材料，不改动18份 Parquet 的内容或路径。
-
-## 执行边界
+克隆仓库即可取得用于训练、预测和回测的18份正式 Parquet；无需另行下载## 执行边界
 
 最高分组按信号分数排序后等权配置；基准为同一期全部共同标的等权账户，成本和容量规则一致。小时／4小时指输入频率，交易使用日级非重叠开盘到开盘持有期。夏普的无风险利率取0。
 
