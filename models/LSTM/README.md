@@ -17,5 +17,5 @@ python -B -X utf8 models/LSTM/run.py
 
 LSTM 读取与 iTransformer 相同的样本清单。预处理与训练命令均支持 `--datasets cn_daily us_daily`。生成的指标、三段预测、接口 CSV、训练日志和权重写入 `models/LSTM/reproduced/`。
 
-- [输入数据与切分](../iTransformer/DATA.md)
+- [输入数据与切分](../../data/README.md)
 - [扩容实验指标](expanded-results/all_metrics.csv)与[各市场结果](expanded-results/)

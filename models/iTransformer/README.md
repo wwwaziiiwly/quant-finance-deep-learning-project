@@ -1,21 +1,69 @@
 # iTransformer
 
-本模型使用 96 维单标的 iTransformer。每个数据集分别训练一个模型，每次预测使用一个标的的 64 步历史对数收益。训练最小化有效未来步的均方误差，按验证集的短期 Rank IC 选择权重，MAE 用于打破并列。
+本目录包含 iTransformer 的训练代码和六套数据的正式预测结果。模型分别在 A 股、美股和加密货币的日频及高频数据上训练；测试集预测用于统一的 Q5、Q10 回测。
 
-## 复现
+## 目录与文件
 
-从仓库根目录执行。以下命令使用 Python 3.11 和 CPU 版 PyTorch。
+- `data.py`：读取行情，构建历史窗口、预测标签和信号时间。
+- `prepare_samples.py`：生成六套数据的样本清单。
+- `team_data.py`：核对行情、样本、标签及交易时间，并准备训练输入。
+- `run.py`：训练模型、选择验证集最佳轮次并导出预测；LSTM 也使用此训练入口。
+- `catalog.json`：记录正式行情文件的校验值。
+- `requirements.txt`：模型运行依赖。
+- `results/`：已完成实验的权重、预测、指标和训练记录。
+
+## 数据与预测任务
+
+模型读取仓库 [`data/`](../../data/README.md) 下六套已划分的行情：
+
+| 数据集名称 | 行情目录 | 预测跨度 |
+| --- | --- | --- |
+| `cn_daily` | `data/日频/A股/` | 1、5 根 K 线 |
+| `us_daily` | `data/日频/美股/` | 1、5 根 K 线 |
+| `crypto_daily` | `data/日频/加密货币/` | 1、5 根 K 线 |
+| `cn_hourly` | `data/高频/A股/` | 1、4 根 K 线 |
+| `us_hourly` | `data/高频/美股/` | 1、4 根 K 线 |
+| `crypto_4h` | `data/高频/加密货币/` | 1、4 根 K 线 |
+
+每个标的使用最近 64 步开盘价对数收益。A 股日频采用 `adj_open`，其余五套数据采用 `open`。模型预测未来逐步收益，再按入场和退出位置汇总为逐标的预测分数 `score`。
+
+`prepare_samples.py` 将样本清单写入 `.cache/samples/`。训练时，`team_data.py` 根据行情核对样本时间、未来收益标签和历史窗口。
+
+## 模型与训练
+
+本项目的 iTransformer 对各标的分别构建输入窗口，并在标的间共享模型参数。模型使用 96 维表示、4 个注意力头和 1 层 Transformer 编码器。六套数据分别训练。
+
+训练使用有效未来收益的均方误差、AdamW 和随机种子 42；每轮计算验证集短期预测指标，按 RankIC 选择最佳轮次，并以 MAE 判定并列情况。测试集用于最终评估。
+
+## 从仓库根目录运行
+
+在模型环境中安装依赖，然后从仓库根目录依次生成样本并训练：
 
 ```bash
-conda create -n quant-models python=3.11 pip -y
-conda activate quant-models
-python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r models/iTransformer/requirements.txt
+
 python -B -X utf8 models/iTransformer/prepare_samples.py
-python -B -X utf8 models/iTransformer/run.py
+
+python -B -X utf8 models/iTransformer/run.py \
+  --project-root . \
+  --output runs/models/itransformer
 ```
 
-预处理与训练命令均支持 `--datasets cn_daily us_daily`。生成的指标、三段预测、接口 CSV、训练日志和权重写入 `models/iTransformer/reproduced/`。预测 Parquet 记录标的、信号时间、入场和退出时间、收益标签与模型分数。接口 CSV 的字段为 `datetime,instrument,score`，时间使用 UTC。
+使用 `--datasets cn_daily us_daily` 可运行指定数据集。上述训练命令将新结果写入 `runs/models/itransformer/`。
 
-- [输入数据与切分](DATA.md)
-- [扩容实验指标](expanded-results/all_metrics.csv)与[各市场结果](expanded-results/)
+## 正式结果
+
+`results/all_metrics.csv` 汇总六套数据的预测指标；`results/alignment_audit.json` 记录该次运行对行情、样本时间和收益标签的核对。每个数据集的正式结果目录包含：
+
+| 文件 | 内容 |
+| --- | --- |
+| `best_weights.pt` | 验证集选出的模型权重 |
+| `training.json` | 模型配置、最佳轮次和训练记录 |
+| `training_history.csv` | 逐轮训练及验证指标 |
+| `predictions_train.parquet` | 训练集逐标的预测 |
+| `predictions_valid.parquet` | 验证集逐标的预测 |
+| `predictions_test.parquet` | 测试集逐标的预测及正式回测输入 |
+| `metrics.csv` | 本数据集的预测指标 |
+| `coverage.csv` | 各数据切分和预测任务的样本数 |
+
+重新运行训练脚本生成的目录还包含样本清单副本与接口 CSV。
