@@ -58,9 +58,7 @@ python backtest/analyze_q5_q10_comparison.py --output runs/comparison_report
 - 模型运行说明：[Chronos](models/Chronos/Chronos_代码/README.md)、[TimesNet](models/TimesNet/model/README.md)、[iTransformer](models/iTransformer/README.md)、[LSTM](models/LSTM/README.md)。
 - [代码检查记录](docs/代码检查记录.md)：本次路径、模块与复现检查范围。
 
-## 数据获取、切分与来源
-
-克隆仓库即可取得用于训练、预测和回测的18份正式 Parquet；无需另行下载## 执行边界
+## 执行边界
 
 最高分组按信号分数排序后等权配置；基准为同一期全部共同标的等权账户，成本和容量规则一致。小时／4小时指输入频率，交易使用日级非重叠开盘到开盘持有期。夏普的无风险利率取0。
 
