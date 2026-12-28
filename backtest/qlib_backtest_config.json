@@ -17,7 +17,7 @@
       "filename": "predictions_test.parquet"
     },
     "iTransformer": {
-      "root": "models/iTransformer/expanded-results",
+      "root": "models/iTransformer/results",
       "filename": "predictions_test.parquet"
     },
     "LSTM": {
