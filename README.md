@@ -55,7 +55,7 @@ python backtest/analyze_q5_q10_comparison.py --output runs/comparison_report
 - [数据说明](data/README.md)：六套正式行情的目录、时间划分、字段及来源。
 - [预测接口](docs/预测接口.md)：五种预测的正式路径、字段与输入版本。
 - [环境说明](docs/环境说明.md)：回测环境与各模型训练环境的依赖清单。模型训练使用独立环境，避免不同 NumPy／PyTorch 版本相互覆盖。
-- 模型运行说明：[Chronos](models/Chronos/Chronos_代码/README.md)、[TimesNet](models/TimesNet/model/README.md)、[iTransformer](models/iTransformer/README.md)、[LSTM](models/LSTM/README.md)。
+- 模型运行说明：[Chronos](models/Chronos/Chronos_代码/README.md)、[TimesNet](models/TimesNet/README.md)、[iTransformer](models/iTransformer/README.md)、[LSTM](models/LSTM/README.md)。
 - [代码检查记录](docs/代码检查记录.md)：本次路径、模块与复现检查范围。
 
 ## 执行边界
