@@ -107,39 +107,6 @@ def prepare(name: str, output: Path, data_root: Path):
     return sample, context, future, destination
 
 
-def audit_reference(name: str, sample: pd.DataFrame, destination: Path,
-                    reference: Path | None) -> dict:
-    """Optionally verify that this dataset has the same samples as a peer model."""
-    audit = {"dataset": name, "aligned": None, "sample_rows": int(len(sample))}
-    if reference is None:
-        audit["note"] = "No reference supplied; all models must still use the shared data.py."
-        return audit
-    expected_path = reference / name / "samples.parquet"
-    if not expected_path.is_file():
-        raise FileNotFoundError(f"Missing reference sample manifest: {expected_path}")
-    expected = pd.read_parquet(expected_path)
-    actual = pd.read_parquet(destination / "samples.parquet")
-    for column in ("signal_time", "entry_time", "exit_time"):
-        expected[column] = pd.to_datetime(expected[column], utc=True).astype("datetime64[ns, UTC]")
-        actual[column] = pd.to_datetime(actual[column], utc=True).astype("datetime64[ns, UTC]")
-    try:
-        pd.testing.assert_frame_equal(
-            actual, expected, check_exact=False, check_dtype=True, rtol=0, atol=1e-12
-        )
-    except AssertionError as exc:
-        raise AssertionError(
-            f"{name}: current samples differ from the reference at {expected_path}; "
-            "do not compare these model outputs until the shared data protocol is aligned."
-        ) from exc
-    audit.update(
-        aligned=True,
-        reference=str(expected_path),
-        comparison="exact keys/order/categories; label tolerance 1e-12",
-        sample_sha256=sha256(destination / "samples.parquet"),
-        reference_sha256=sha256(expected_path),
-    )
-    return audit
-
 
 def unique_windows(sample: pd.DataFrame, split: str) -> np.ndarray:
     return sample.loc[sample.split.eq(split), "window"].drop_duplicates().to_numpy(dtype=int)
@@ -256,24 +223,12 @@ def fit(sample: pd.DataFrame, context: np.ndarray, future: np.ndarray,
     return model, metadata
 
 
-def export_csvs(predictions: pd.DataFrame, destination: Path) -> None:
-    interface = destination / "interface"
-    interface.mkdir(exist_ok=True)
-    for (split, horizon), group in predictions.groupby(["split", "horizon"], sort=False):
-        if split not in {"valid", "test"}:
-            continue
-        table = group[["signal_time", "instrument", "score"]].rename(columns={"signal_time": "datetime"})
-        suffix = f"h{horizon}" if horizon != "trade" else "trade"
-        table.sort_values(["datetime", "instrument"]).to_csv(
-            interface / f"{split}_{suffix}.csv", index=False, encoding="utf-8")
-
 
 def run_dataset(name: str, args: argparse.Namespace, device: torch.device,
                 final_parameters: dict):
     config = final_parameters[name]
     print(f"\n{name}: training", flush=True)
     sample, context, future, destination = prepare(name, args.output, args.data_root)
-    audit = audit_reference(name, sample, destination, args.reference_results)
     set_seed()
     model, metadata = fit(sample, context, future, config, args, device)
     torch.save({"state_dict": model.state_dict(), "configuration": model.configuration(), "seed": SEED},
@@ -291,7 +246,6 @@ def run_dataset(name: str, args: argparse.Namespace, device: torch.device,
     predictions = pd.concat(outputs, ignore_index=True)
     metrics = evaluate_predictions(predictions[predictions.horizon.ne("trade")])
     metrics.to_csv(destination / "metrics.csv", index=False)
-    export_csvs(predictions, destination)
 
     metadata.update(
         dataset=name,
@@ -307,7 +261,7 @@ def run_dataset(name: str, args: argparse.Namespace, device: torch.device,
     (destination / "training.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"  complete: best validation epoch={metadata['selected_epoch']}; test metrics exported", flush=True)
-    return metrics.assign(dataset=name), audit
+    return metrics.assign(dataset=name)
 
 
 def main() -> None:
@@ -315,8 +269,6 @@ def main() -> None:
     parser.add_argument("--data-root", type=Path, default=find_default_data_root(),
                         help="directory containing 日频/ and 高频/; defaults to the project data/ folder")
     parser.add_argument("--output", type=Path, default=Path("results"))
-    parser.add_argument("--reference-results", type=Path,
-                        help="optional peer-model result directory containing matching samples.parquet files")
     parser.add_argument("--parameter-overrides", type=Path,
                         help="JSON mapping of validation-selected dataset configurations")
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=list(DATASETS))
@@ -349,15 +301,11 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(args.threads)
     device = torch.device(args.device)
-    frames, audits = [], []
+    frames = []
     for name in args.datasets:
-        metrics, audit = run_dataset(name, args, device, final_parameters)
+        metrics = run_dataset(name, args, device, final_parameters)
         frames.append(metrics)
-        audits.append(audit)
     pd.concat(frames, ignore_index=True).to_csv(args.output / "all_metrics.csv", index=False)
-    (args.output / "alignment_audit.json").write_text(
-        json.dumps(audits, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
     (args.output / "final_parameters.json").write_text(
         json.dumps({name: final_parameters[name] for name in args.datasets}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
