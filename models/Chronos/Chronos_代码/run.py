@@ -188,7 +188,7 @@ def verify_sources(name, data_root, expected):
         if path.relative_to(data_root).as_posix() != source["path"]:
             raise ValueError(f"{name}/{split}: source path differs from pinned snapshot")
         if path.stat().st_size != source["bytes"] or sha256(path) != source["sha256"]:
-            raise ValueError(f"{path}: file differs from pinned snapshot. Use fetch_data.sh to recover it.")
+            raise ValueError(f"{path}: file differs from pinned snapshot. Use the pinned data/ files listed in data_snapshot.json.")
 
 
 def split_audit(market, sample):
