@@ -31,8 +31,8 @@
 ## 从仓库根目录运行
 
 ```bash
-python -m pip install -r requirements.txt
-python scripts/check_repository.py
+python -m pip install -r backtest/requirements.txt
+python backtest/run_q5_backtest.py --check-inputs-only
 
 python backtest/run_q5_backtest.py --preflight-only
 python backtest/run_q10_backtest.py --preflight-only
