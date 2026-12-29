@@ -137,7 +137,7 @@ python models/TimesNet/model/run.py \
   --inference-batch-size 512
 ```
 
-iTransformer 和 LSTM 共用样本准备步骤。两者分别使用各自的运行入口。安装依赖时请先阅读本节末尾的模型环境说明。
+iTransformer 和 LSTM 共用样本准备步骤。两者分别使用各自的运行入口。
 
 ```bash
 python models/iTransformer/prepare_samples.py
@@ -171,7 +171,6 @@ python models/Chronos/Chronos_代码/report.py \
 
 模型重训结果写入各自的 `runs/models/` 目录。当前正式 Q5/Q10 回测指向仓库中已提交的 30 份测试集预测。若要比较**新训练产生的预测**，需要先核对预测字段、时间划分与交易时点，再建立对应的输入配置和结果目录。
 
-**模型环境说明：**当前 `models/iTransformer/requirements.txt` 固定了 `torch==2.15.0`，LSTM 的依赖清单也引用该文件。该版本尚未在本次 README 整理中完成安装核验，因此 iTransformer/LSTM 的重训环境仍需核对依赖版本。已提交预测的回测使用独立的 `backtest/requirements.txt`。
 
 ## 六、提交产物
 
@@ -180,4 +179,3 @@ python models/Chronos/Chronos_代码/report.py \
 - 两种分组方式的配对比较表位于 [`backtest/outputs/Q5_Q10综合比较/`](backtest/outputs/Q5_Q10综合比较/)。
 - 每组结果中的 `qlib_results/` 保存账户级记录，包含指标、逐期收益、持仓、成交和运行审计信息。
 
-实验结论、图表解释及不同模型的表现讨论见项目报告。本 README 提供项目全貌、代码入口和复现顺序。
