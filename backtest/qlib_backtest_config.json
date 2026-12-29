@@ -21,7 +21,7 @@
       "filename": "predictions_test.parquet"
     },
     "LSTM": {
-      "root": "models/LSTM/expanded-results",
+      "root": "models/LSTM/results",
       "filename": "predictions_test.parquet"
     },
     "Chronos-ZS": {

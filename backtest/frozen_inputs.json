@@ -43,12 +43,12 @@
     "models/iTransformer/results/cn_hourly/predictions_test.parquet": "a4d37b98cbd375d0bab48acaf243b696bc250a0577469d000a1737141723789e",
     "models/iTransformer/results/us_hourly/predictions_test.parquet": "f7615186f63a072de4b17ea0fb744935837f42cde38629efc2941166f3c420b1",
     "models/iTransformer/results/crypto_4h/predictions_test.parquet": "245f6c29077383a9f3804244ad198b029d65faa2a8c13111702bb8f90b138fc2",
-    "models/LSTM/expanded-results/cn_daily/predictions_test.parquet": "a754fdf478127053cf694857dee81f184234b66480497d7ae2803c97130bb26a",
-    "models/LSTM/expanded-results/us_daily/predictions_test.parquet": "1c1e288bb4f1e4e447ce74414970198fdcf059a7da07011ba454153291fc59a2",
-    "models/LSTM/expanded-results/crypto_daily/predictions_test.parquet": "4ff92bce5c1a445053b855f1df97d7604048c58931818ab503db3f485cf61bb5",
-    "models/LSTM/expanded-results/cn_hourly/predictions_test.parquet": "d2f61617181ab97c379af7fb29a369b93607418ddaa1850d1eb1453521db748f",
-    "models/LSTM/expanded-results/us_hourly/predictions_test.parquet": "4281fdc12c8d404e1b38e5bb7a43352a9ebdb85bfc081fb2d5ff7cdd7b2d49dd",
-    "models/LSTM/expanded-results/crypto_4h/predictions_test.parquet": "152dfed52237a922bfd018f0c0c6f68e8417723c1f146b126ff5a309a3a85fe1",
+    "models/LSTM/results/cn_daily/predictions_test.parquet": "a754fdf478127053cf694857dee81f184234b66480497d7ae2803c97130bb26a",
+    "models/LSTM/results/us_daily/predictions_test.parquet": "1c1e288bb4f1e4e447ce74414970198fdcf059a7da07011ba454153291fc59a2",
+    "models/LSTM/results/crypto_daily/predictions_test.parquet": "4ff92bce5c1a445053b855f1df97d7604048c58931818ab503db3f485cf61bb5",
+    "models/LSTM/results/cn_hourly/predictions_test.parquet": "d2f61617181ab97c379af7fb29a369b93607418ddaa1850d1eb1453521db748f",
+    "models/LSTM/results/us_hourly/predictions_test.parquet": "4281fdc12c8d404e1b38e5bb7a43352a9ebdb85bfc081fb2d5ff7cdd7b2d49dd",
+    "models/LSTM/results/crypto_4h/predictions_test.parquet": "152dfed52237a922bfd018f0c0c6f68e8417723c1f146b126ff5a309a3a85fe1",
     "models/Chronos/Chronos_代码/data.py": "854af9963d622cf9444b7f4dbc0bc406016319f0bdf1de1d521a8e4d58c764e5"
   }
 }
