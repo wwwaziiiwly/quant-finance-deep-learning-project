@@ -1,2 +1,0 @@
-# Default environment: replay frozen predictions and build Qlib reports.
--r backtest/requirements.txt
