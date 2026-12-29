@@ -17,8 +17,7 @@
     "q5": {
       "root": "backtest/outputs/五分组",
       "artifacts": {
-        "metrics": "backtest/outputs/五分组/Q5金融指标完整对比.csv",
-        "report": "backtest/outputs/五分组/Q5回测分析报告.html"
+        "metrics": "backtest/outputs/五分组/Q5金融指标完整对比.csv"
       },
       "capped_accounts": 228,
       "reference_accounts": 108
@@ -26,8 +25,7 @@
     "q10": {
       "root": "backtest/outputs/十分组",
       "artifacts": {
-        "metrics": "backtest/outputs/十分组/Q10金融指标完整对比.csv",
-        "report": "backtest/outputs/十分组/Q10回测分析报告.html"
+        "metrics": "backtest/outputs/十分组/Q10金融指标完整对比.csv"
       },
       "capped_accounts": 378,
       "reference_accounts": 108
@@ -35,9 +33,7 @@
     "comparison": {
       "root": "backtest/outputs/Q5_Q10综合比较",
       "artifacts": {
-        "metrics": "backtest/outputs/Q5_Q10综合比较/Q5_Q10配对核心指标.csv",
-        "report": "backtest/outputs/Q5_Q10综合比较/Q5_Q10综合比较报告.html",
-        "audit": "backtest/outputs/Q5_Q10综合比较/comparison_metadata.json"
+        "metrics": "backtest/outputs/Q5_Q10综合比较/Q5_Q10配对核心指标.csv"
       },
       "pairs": 30
     }

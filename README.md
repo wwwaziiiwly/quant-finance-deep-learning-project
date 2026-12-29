@@ -4,11 +4,11 @@
 
 ## 正式结果
 
-| 内容 | 报告与表格 | 完整账户记录 |
+| 内容 | 结果表格 | 完整账户记录 |
 | --- | --- | --- |
-| 五分组 Q5 | [金融指标与 HTML](backtest/outputs/五分组/) | [Qlib 账户](backtest/outputs/五分组/qlib_results/) |
-| 十分组 Q10 | [金融指标与 HTML](backtest/outputs/十分组/) | [Qlib 账户](backtest/outputs/十分组/qlib_results/) |
-| Q5 与 Q10 比较 | [配对指标与 HTML](backtest/outputs/Q5_Q10综合比较/) | 复用上面两组账户 |
+| 五分组 Q5 | [金融指标表格](backtest/outputs/五分组/) | [Qlib 账户](backtest/outputs/五分组/qlib_results/) |
+| 十分组 Q10 | [金融指标表格](backtest/outputs/十分组/) | [Qlib 账户](backtest/outputs/十分组/qlib_results/) |
+| Q5 与 Q10 比较 | [配对比较表格](backtest/outputs/Q5_Q10综合比较/) | 复用上面两组账户 |
 
 正式结果使用统一的 **98%目标仓位、2%现金缓冲、1000万本币初始资金、10%双成交量上限**。每期共同预测横截面至少100个标的；日频 Q5 约33—40只、Q10约17—20只，高频输入 Q5为20只、Q10为10只。容量限制可能使实际持仓保留组外旧标的。
 
@@ -40,7 +40,7 @@ python backtest/run_q10_backtest.py --output runs/q10
 python backtest/analyze_q5_q10_comparison.py --q5-results runs/q5 --q10-results runs/q10 --output runs/comparison
 ```
 
-只重新生成报告，不重跑账户：
+从已有账户生成分析表与本地报告：
 
 ```bash
 python backtest/analyze_group_results.py --results backtest/outputs/五分组/qlib_results --output runs/q5_report --groups 5
